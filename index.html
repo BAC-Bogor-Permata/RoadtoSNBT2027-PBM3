@@ -1,0 +1,3440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROAD TO SNBT 2027 — Brain Academy Bogor Permata</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- MathJax CDN for LaTeX Rendering -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+    /* Custom subtle transitions and clean scrollbar styling */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    .question-fade-enter {
+      animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom scrollbar for reading passage pane */
+    .passage-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .passage-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .passage-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .passage-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- =======================================================================
+       BAGIAN 1: HEADER RESMI (LOGO RUANGGURU, BRAIN ACADEMY, IDENTITAS, TIMER)
+       ======================================================================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Header Kiri: Logo Resmi & Identitas Cabang -->
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a href="https://ibb.co.com/FqHthPMJ" target="_blank" rel="noopener noreferrer" title="Ruangguru">
+            <img src="https://i.ibb.co.com/YT0GNrM8/15deeda1acc7759659777b4a36da6456.jpg"
+                 alt="Ruangguru"
+                 onerror="this.onerror=null;this.src='https://placehold.co/36x36/2563EB/FFFFFF?text=RG';"
+                 class="h-8 w-8 sm:h-9 sm:w-9 rounded-lg object-cover shadow-sm border border-slate-100">
+          </a>
+          <a href="https://ibb.co.com/6cdwc3RP" target="_blank" rel="noopener noreferrer" title="Brain Academy">
+            <img src="https://i.ibb.co.com/fVcFVhYp/logo-header-ba-2.png"
+                 alt="Brain Academy"
+                 onerror="this.onerror=null;this.src='https://placehold.co/96x36/1E3A8A/FFFFFF?text=Brain+Academy';"
+                 class="h-8 sm:h-9 w-auto object-contain">
+          </a>
+        </div>
+        <div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
+        <span class="font-sans font-bold text-slate-800 text-xs sm:text-sm md:text-base tracking-tight truncate">
+          [BAC Bogor - Permata (Road to SNBT 2027)]
+        </span>
+      </div>
+
+      <!-- Header Kanan: Badge Subtes & Floating Countdown Timer Dinamis -->
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <span id="header-subtest-badge"
+              class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+          Persiapan SNBT 2027
+        </span>
+
+        <!-- Tombol Restore Fullscreen jika browser keluar dari layar penuh saat ujian -->
+        <button id="btn-restore-fullscreen"
+                type="button"
+                onclick="requestAppFullscreen()"
+                title="Mode Layar Penuh"
+                class="hidden items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+          </svg>
+          <span class="hidden md:inline">Layar Penuh</span>
+        </button>
+
+        <!-- Floating Countdown Timer Badge -->
+        <div id="timer-badge"
+             class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-full font-mono text-sm sm:text-base font-bold bg-blue-600 text-white shadow-md transition-colors duration-200">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span id="timer-display">00:30</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       KONTEN UTAMA APLIKASI (DEADLINE / WELCOME / EXAM / CLOSING)
+       ======================================================================= -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+    <!-- VIEW 0: HALAMAN PEMBERITAHUAN PERIODE LATIHAN (DEADLINE GUARD) -->
+    <section id="view-deadline" class="hidden max-w-2xl mx-auto mt-6">
+      <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-10 text-center">
+        <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-blue-700 tracking-tight mb-2">
+          ROAD TO SNBT 2027
+        </h1>
+        <p class="text-sm sm:text-base font-medium text-slate-600 mb-6">
+          Diagnostic &amp; Weekly Mastery Drill — Brain Academy Bogor Permata
+        </p>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-6">
+          <p id="deadline-status-title" class="text-base sm:text-lg font-bold text-slate-800 mb-2">
+            Periode Latihan Belum Dibuka / Telah Berakhir
+          </p>
+          <p id="deadline-status-desc" class="text-sm text-slate-600 leading-relaxed">
+            Sesi latihan ini dijadwalkan aktif pada periode <strong>1 Desember 2026 pukul 00.00 WIB</strong> hingga <strong>6 Desember 2026 pukul 23.59 WIB</strong>.
+          </p>
+        </div>
+        <p class="text-xs text-slate-500">
+          Silakan hubungi Master Teacher / Admin Brain Academy Bogor Permata apabila memerlukan informasi jadwal lebih lanjut.
+        </p>
+      </div>
+    </section>
+
+    <!-- VIEW 1: HALAMAN AWAL (WELCOMING PAGE & FORMULIR IDENTITAS) -->
+    <section id="view-welcome" class="hidden max-w-3xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-xl border border-slate-200/90 overflow-hidden">
+        <!-- Top Accent Banner -->
+        <div class="bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 px-6 py-4 text-white flex items-center justify-between">
+          <span class="text-xs sm:text-sm font-semibold tracking-wider uppercase opacity-95">
+            Computer-Based Test (CBT) • Sistem Adaptif
+          </span>
+          <span class="text-xs bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full font-medium">
+            Periode: 1 – 6 Des 2026
+          </span>
+        </div>
+
+        <div class="p-6 sm:p-10">
+          <!-- Judul Halaman Awal (Biru, Tebal/Bold, Sans-Serif) -->
+          <div class="text-center mb-8">
+            <h1 class="font-sans font-extrabold text-3xl sm:text-4xl text-blue-600 tracking-tight mb-2">
+              Road to SNBT 2027
+            </h1>
+            <p class="font-sans font-semibold text-base sm:text-lg text-slate-700">
+              Diagnostic &amp; Weekly Mastery Drill — Brain Academy Bogor Permata
+            </p>
+          </div>
+
+          <!-- Aturan Pengerjaan Soal Latihan -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 sm:p-6 mb-6">
+            <h2 class="font-bold text-slate-800 text-base sm:text-lg mb-3.5 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center">i</span>
+              Aturan Pengerjaan Soal Latihan
+            </h2>
+            <ul class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="font-bold text-blue-600 mt-0.5">a.</span>
+                <div>
+                  <span>Latihan terbagi menjadi 2 bagian berurutan:</span>
+                  <ul class="mt-1.5 ml-4 space-y-1.5 list-disc text-slate-600 text-sm">
+                    <li><strong>Tahap 1:</strong> Latihan soal penguatan konsep Bahasa Indonesia sesuai kemampuan siswa (<em>Sistem Diagnostik Adaptif</em>).</li>
+                    <li><strong>Tahap 2:</strong> Latihan mingguan SNBT subtes <strong>Pemahaman Bacaan dan Menulis</strong>.</li>
+                  </ul>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-bold text-blue-600 mt-0.5">b.</span>
+                <span>Latihan akan terbuka untuk dikerjakan selama periode: <strong>1 Desember - 6 Desember 2026</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-bold text-blue-600 mt-0.5">c.</span>
+                <span>Jawaban hanya bisa diklik <strong>1 kali</strong> ya dan pembahasan soal akan muncul setelah periode latihan berakhir.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-bold text-blue-600 mt-0.5">d.</span>
+                <span>Pada akhir latihan ini, siswa dapat langsung melihat skor akhir dan analisisnya.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Pesan Motivasi -->
+          <div class="bg-blue-50/90 border border-blue-200 rounded-xl p-4 sm:p-5 mb-8 flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-blue-900 italic leading-snug">
+              "Semangat terus ya, Brainies! Kita berikan usaha yang maksimal untuk hasil yang terbaik ya teman-teman."
+            </p>
+          </div>
+
+          <!-- Formulir Identitas Siswa -->
+          <form id="identity-form" class="space-y-5" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              <div>
+                <label for="input-student-name" class="block text-sm font-bold text-slate-700 mb-1.5">
+                  Nama Lengkap Siswa <span class="text-rose-500">*</span>
+                </label>
+                <input type="text"
+                       id="input-student-name"
+                       placeholder="Masukkan nama lengkap kamu..."
+                       autocomplete="name"
+                       required
+                       class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition">
+                <p id="error-student-name" class="hidden mt-1 text-xs font-medium text-rose-600">
+                  Nama lengkap wajib diisi (minimal 2 huruf).
+                </p>
+              </div>
+
+              <div>
+                <label for="select-student-class" class="block text-sm font-bold text-slate-700 mb-1.5">
+                  Pilihan Kelas <span class="text-rose-500">*</span>
+                </label>
+                <select id="select-student-class"
+                        required
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition">
+                  <option value="">-- Pilih Kelas --</option>
+                  <option value="12 IPA 1">12 IPA 1</option>
+                  <option value="12 IPA 2">12 IPA 2</option>
+                  <option value="12 IPS 1">12 IPS 1</option>
+                </select>
+                <p id="error-student-class" class="hidden mt-1 text-xs font-medium text-rose-600">
+                  Silakan pilih kelas terlebih dahulu.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <button type="submit"
+                      id="btn-start-exam"
+                      disabled
+                      class="w-full py-3.5 px-6 rounded-xl font-bold text-base text-white bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed shadow-lg shadow-blue-600/20 disabled:shadow-none transition-all duration-200 flex items-center justify-center gap-2">
+                <span>Mulai Latihan</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ANTARMUKA UJIAN CBT (TAHAP 1 ADAPTIF & TAHAP 2 PBM) -->
+    <section id="view-exam" class="hidden space-y-5">
+
+      <!-- Bilah Informasi Peserta & Progres -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 font-bold text-sm flex items-center justify-center">
+              <span id="exam-avatar-initials">BA</span>
+            </div>
+            <div>
+              <p id="exam-student-display" class="text-sm font-bold text-slate-800 leading-tight">Nama Siswa</p>
+              <p id="exam-class-display" class="text-xs font-medium text-slate-500">Kelas</p>
+            </div>
+          </div>
+
+          <!-- Indikator Tahap (Tahap 1: Bilah Bagian tanpa nomor soal; Tahap 2: Nomor Soal Aktif) -->
+          <div id="exam-progress-label" class="text-xs sm:text-sm font-bold text-blue-700 bg-blue-50 border border-blue-200 px-3.5 py-1.5 rounded-xl">
+            Bagian 1 dari 10
+          </div>
+        </div>
+
+        <!-- Progress Bar untuk Tahap 1 (Menggantikan tampilan nomor soal) -->
+        <div id="stage1-progress-wrapper" class="w-full">
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
+            <div id="stage1-progress-bar"
+                 class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full transition-all duration-300"
+                 style="width: 10%;"></div>
+          </div>
+          <div class="flex justify-between items-center mt-1.5 text-[11px] font-medium text-slate-500">
+            <span id="stage1-topic-hint">Diagnostik Penguatan Konsep Bahasa Indonesia</span>
+            <span id="stage1-percent-text">Bagian A (1/10)</span>
+          </div>
+        </div>
+
+        <!-- Palet Nomor Soal untuk Tahap 2 (Nomor 1 sampai 10) -->
+        <div id="stage2-palette-wrapper" class="hidden pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div>
+              <span class="text-xs font-bold text-slate-600 uppercase tracking-wider block">Navigasi Status Nomor Soal (PBM)</span>
+              <span class="text-[11px] text-blue-600 font-medium">Klik nomor soal di bawah untuk memilih soal yang ingin dikerjakan duluan</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Benar</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Salah</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-white border border-slate-300 inline-block"></span> Belum</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm ring-2 ring-blue-600 bg-blue-50 inline-block"></span> Aktif</span>
+            </div>
+          </div>
+          <div id="stage2-palette-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+            <!-- Diisi dinamis oleh JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Kontainer Soal Utama (1 Kolom pada Tahap 1, 2 Kolom Teks + Soal pada Tahap 2) -->
+      <div id="exam-workspace" class="grid grid-cols-1 gap-5">
+        <!-- Panel Teks Bacaan (Khusus Tahap 2) -->
+        <article id="passage-card" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 passage-scroll lg:max-h-[72vh] lg:overflow-y-auto">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold mb-3">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+            <span id="passage-title">Teks Bacaan</span>
+          </div>
+          <div id="passage-content" class="space-y-4 text-sm sm:text-base text-slate-800 leading-relaxed text-justify">
+            <!-- Isi Teks Bacaan -->
+          </div>
+        </article>
+
+        <!-- Panel Butir Soal & Opsi Jawaban -->
+        <div id="question-card" class="bg-white rounded-2xl border border-slate-200 shadow-md p-5 sm:p-8 question-fade-enter">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+            <span id="question-badge-label" class="text-xs sm:text-sm font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-lg border border-blue-100">
+              Bagian Diagnostik
+            </span>
+            <span id="question-type-hint" class="text-xs font-medium text-slate-500">
+              Pilih 1 jawaban yang paling tepat
+            </span>
+          </div>
+
+          <!-- Teks Pertanyaan -->
+          <div id="question-text" class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed mb-6">
+            <!-- Pertanyaan dirender di sini -->
+          </div>
+
+          <!-- Area Interaksi Jawaban (Dinamis: Pilihan Ganda / PG Kompleks / Tabel B-S / Isian Singkat) -->
+          <div id="answer-area" class="space-y-3">
+            <!-- Opsi dirender di sini -->
+          </div>
+
+          <!-- Tombol Kunci Jawaban (Hanya untuk soal tipe non-1-klik langsung: PG Kompleks, Tabel B-S, Isian Singkat) -->
+          <div id="submit-complex-wrapper" class="hidden mt-6 pt-4 border-t border-slate-100">
+            <button type="button"
+                    id="btn-submit-complex"
+                    disabled
+                    class="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm sm:text-base text-white bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed shadow-md transition">
+              Kunci Jawaban
+            </button>
+          </div>
+
+          <!-- Tombol Selesai Latihan (HANYA MUNCUL KETIKA SELURUH SOAL TAHAP 1 & 2 SELESAI) -->
+          <div id="finish-exam-wrapper" class="hidden mt-8 pt-6 border-t border-slate-200 text-center">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 mb-4">
+              <p class="text-sm sm:text-base font-bold text-emerald-900">
+                Seluruh rangkaian soal Tahap 1 dan Tahap 2 telah selesai dikerjakan!
+              </p>
+              <p class="text-xs sm:text-sm text-emerald-700 mt-1">
+                Klik tombol di bawah ini untuk memproses skor akhir dan melihat peta analisis penguasaan materimu.
+              </p>
+            </div>
+            <button type="button"
+                    id="btn-finish-exam"
+                    class="w-full sm:w-auto px-8 py-4 rounded-xl font-extrabold text-base text-white bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-600/25 transition transform hover:-translate-y-0.5">
+              Selesai Latihan &amp; Lihat Analisis Skor
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: HALAMAN PENUTUP (CLOSING PAGE, PENILAIAN TERPISAH, ANALISIS, & REFLEKSI) -->
+    <section id="view-closing" class="hidden max-w-5xl mx-auto space-y-6">
+
+      <!-- Kontainer Skor & Analisis (Disembunyikan sementara jika keluar tab > 3 kali dan belum isi refleksi) -->
+      <div id="closing-results-container" class="space-y-6">
+
+        <!-- Kartu Ringkasan Utama & Identitas -->
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+          <div class="bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 px-6 sm:px-8 py-6 text-white">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-white/20 uppercase tracking-wider mb-2">
+                  Laporan Hasil Latihan CBT • Selesai
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                  ROAD TO SNBT 2027
+                </h1>
+                <p class="text-sm text-blue-100 mt-0.5">
+                  Diagnostic &amp; Weekly Mastery Drill — Brain Academy Bogor Permata
+                </p>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl px-4 py-3 text-right">
+                <p id="closing-student-name" class="font-bold text-base sm:text-lg text-white">Nama Siswa</p>
+                <p id="closing-student-class" class="text-xs sm:text-sm text-blue-100 font-medium">Kelas</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8">
+            <!-- Status Pengiriman Otomatis ke Google Spreadsheet -->
+            <div id="sync-status-banner" class="mb-6 px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium flex flex-wrap items-center justify-between gap-2 bg-blue-50 border-blue-200 text-blue-800">
+              <span id="sync-status-text">Menyinkronkan rekaman hasil latihan ke server akademik...</span>
+              <button type="button" id="btn-retry-sync" onclick="syncResultsToGoogleSheet(true)" class="hidden px-3 py-1 rounded-lg bg-blue-600 text-white font-bold text-xs hover:bg-blue-700">
+                Kirim Ulang Data
+              </button>
+            </div>
+
+            <!-- 2 Nilai Utama Terpisah -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-6">
+              <!-- Nilai 1: Konsep Bahasa Indonesia -->
+              <div class="bg-gradient-to-br from-blue-50 to-indigo-50/70 border border-blue-200 rounded-2xl p-5 sm:p-6">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-blue-700">
+                    1. Nilai Konsep Bahasa Indonesia
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-600 text-white">
+                    Tahap 1
+                  </span>
+                </div>
+                <div class="flex items-baseline gap-3 mt-2">
+                  <span id="score-stage1-value" class="text-4xl sm:text-5xl font-extrabold text-blue-700 font-mono">0</span>
+                  <span id="score-stage1-detail" class="text-sm font-semibold text-slate-600">(0/0 soal)</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-2">
+                  Persentase ketepatan diagnostik adaptif penguatan konsep dasar.
+                </p>
+              </div>
+
+              <!-- Nilai 2: Pemahaman Bacaan dan Menulis -->
+              <div class="bg-gradient-to-br from-emerald-50 to-teal-50/70 border border-emerald-200 rounded-2xl p-5 sm:p-6">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                    2. Nilai Pemahaman Bacaan dan Menulis
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white">
+                    Tahap 2
+                  </span>
+                </div>
+                <div class="flex items-baseline gap-3 mt-2">
+                  <span id="score-stage2-value" class="text-4xl sm:text-5xl font-extrabold text-emerald-700 font-mono">0</span>
+                  <span id="score-stage2-detail" class="text-sm font-semibold text-slate-600">(0/10 soal)</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-2">
+                  Persentase ketepatan latihan mingguan subtes PBM (Ide Pokok).
+                </p>
+              </div>
+            </div>
+
+            <!-- Ringkasan Statistik Kumulatif (Total Benar, Total Salah, Durasi Pengerjaan mm:ss) -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-6">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+                <p class="text-xs font-semibold text-slate-500 mb-1">Total Benar</p>
+                <p id="summary-total-correct" class="text-xl sm:text-2xl font-extrabold text-emerald-600 font-mono">0</p>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+                <p class="text-xs font-semibold text-slate-500 mb-1">Total Salah</p>
+                <p id="summary-total-wrong" class="text-xl sm:text-2xl font-extrabold text-rose-600 font-mono">0</p>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+                <p class="text-xs font-semibold text-slate-500 mb-1">Durasi Pengerjaan</p>
+                <p id="summary-total-duration" class="text-xl sm:text-2xl font-extrabold text-slate-800 font-mono">00:00</p>
+              </div>
+            </div>
+
+            <!-- Raw Analysis Text (WAJIB DI-HIDE dengan CSS hidden / display: none) -->
+            <pre id="raw-analysis-text" class="hidden" style="display: none;"></pre>
+
+            <!-- Tombol Salin Laporan Analisis -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+              <p class="text-xs sm:text-sm text-slate-600">
+                Catatan: Pembahasan lengkap tiap butir soal akan dibuka otomatis setelah periode latihan berakhir (<strong>6 Desember 2026</strong>).
+              </p>
+              <div class="flex items-center gap-2">
+                <span id="copy-feedback-badge" class="hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg">
+                  Laporan berhasil disalin!
+                </span>
+                <button type="button"
+                        id="btn-copy-analysis"
+                        onclick="copyRawAnalysisToClipboard()"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-900 text-white shadow-sm transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                  </svg>
+                  <span>Salin Laporan Analisis</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pemetaan Penguasaan Subtopik -->
+        <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-8">
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-1">
+            Peta Penguasaan Subtopik
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 mb-5">
+            Evaluasi ketuntasan berdasarkan performa pengerjaan pada setiap bagian konsep dan bacaan.
+          </p>
+          <div id="subtopic-mapping-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <!-- Kartu Subtopik dirender dinamis -->
+          </div>
+        </div>
+
+        <!-- Rekomendasi Agenda Konsultasi (Klinik PR BA) -->
+        <div class="bg-gradient-to-br from-amber-50 via-orange-50/60 to-yellow-50 rounded-2xl shadow-md border border-amber-200 p-6 sm:p-8">
+          <div class="flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <h2 class="text-lg sm:text-xl font-extrabold text-amber-950">
+                Rekomendasi Agenda Konsultasi (Klinik PR Brain Academy)
+              </h2>
+              <p class="text-xs sm:text-sm text-amber-800 mt-1 mb-4">
+                Bawa daftar fokus materi prioritas berikut saat sesi konsultasi bersama Master Teacher di <strong>Brain Academy Bogor Permata</strong>:
+              </p>
+              <div id="klinik-recommendations-list" class="space-y-2.5 text-sm text-slate-800">
+                <!-- Daftar rekomendasi dirender dinamis -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bagian Closing Paling Bawah (atau Muncul Pertama jika Keluar Tab > 3 Kali): Frekuensi Keluar Tab & Refleksi Wajib Siswa -->
+      <div id="closing-reflection-section" class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8 space-y-6">
+        <!-- Pemberitahuan Khusus Jika Keluar Tab > 3 Kali -->
+        <div id="reflection-gate-alert" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-sm">
+          <p class="font-bold">Perhatian: Terdeteksi Aktivitas Keluar Tab Lebih dari 3 Kali</p>
+          <p class="text-xs sm:text-sm text-amber-800 mt-1">
+            Silakan isi dan simpan refleksi dirimu terlebih dahulu pada formulir di bawah ini untuk membuka tampilan <strong>Skor Akhir dan Analisis Latihan</strong>.
+          </p>
+        </div>
+
+        <!-- Frekuensi Keluar Tab -->
+        <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">
+              Catatan Fokus &amp; Integritas Sesi
+            </p>
+            <p class="text-sm sm:text-base font-bold text-slate-800 mt-0.5">
+              Frekuensi Keluar Tab / Beralih Jendela Selama Latihan
+            </p>
+          </div>
+          <div id="closing-tab-switch-badge" class="px-4 py-2 rounded-xl font-mono font-extrabold text-base sm:text-lg bg-blue-50 text-blue-700 border border-blue-200">
+            0 kali
+          </div>
+        </div>
+
+        <!-- Formulir Refleksi Wajib Sebelum Menutup Website -->
+        <div class="border-t border-slate-200 pt-6">
+          <div class="mb-4">
+            <span class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-2">
+              Refleksi Wajib Sebelum Menutup Halaman
+            </span>
+            <h3 id="reflection-greeting-title" class="text-lg sm:text-xl font-extrabold text-slate-900">
+              Hai Siswa, isilah refleksi ini sebelum kamu tutup websitenya
+            </h3>
+          </div>
+
+          <form id="reflection-form" class="space-y-4" novalidate>
+            <div>
+              <label for="reflection-q1" class="block text-sm font-bold text-slate-800 mb-1.5">
+                1. Mengapa aku melakukan hal ini? <span class="text-rose-500">*</span>
+              </label>
+              <textarea id="reflection-q1"
+                        rows="3"
+                        required
+                        placeholder="Tuliskan alasan, tujuan, dan evaluasi dirimu secara jujur..."
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"></textarea>
+            </div>
+
+            <div>
+              <label for="reflection-q2" class="block text-sm font-bold text-slate-800 mb-1.5">
+                2. Apakah latihan berikutnya aku bisa melakukannya dengan fokus tanpa terganggu dengan hal lain? <span class="text-rose-500">*</span>
+              </label>
+              <textarea id="reflection-q2"
+                        rows="3"
+                        required
+                        placeholder="Tuliskan komitmen fokusmu untuk sesi latihan berikutnya..."
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"></textarea>
+            </div>
+
+            <p id="reflection-error-msg" class="hidden text-xs font-bold text-rose-600">
+              Kedua pertanyaan refleksi wajib diisi terlebih dahulu sebelum menutup website.
+            </p>
+
+            <div id="reflection-saved-banner" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-semibold">
+              Terima kasih! Refleksimu telah tersimpan dengan aman. Kamu sekarang sudah boleh menutup halaman website ini. Semangat menuju SNBT 2027!
+            </div>
+
+            <div class="pt-1">
+              <button type="submit"
+                      id="btn-submit-reflection"
+                      class="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm sm:text-base text-white bg-blue-600 hover:bg-blue-700 shadow-md transition">
+                Simpan Refleksi
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =======================================================================
+       BAGIAN 1.3: FOOTER RESMI (FONT PERSIS 9pt)
+       ======================================================================= -->
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+      <p class="text-slate-600 font-medium" style="font-size: 9pt;">
+        Copyright © [2026] Brain Academy Bogor Permata. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       JAVASCRIPT ENGINE: BANK SOAL, ADAPTIVE LOGIC, DUAL AUTOSAVE, & SYNC
+       ======================================================================= -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. KONFIGURASI PERIODE LATIHAN & ENDPOINT GOOGLE APPS SCRIPT
+     * =========================================================================
+     */
+    const EXAM_CONFIG = {
+      // Ubah ke false jika pengajar ingin melakukan uji coba di luar jadwal resmi
+      ENABLE_DEADLINE: true,
+      START_TIME: "2026-12-01T00:00:00+07:00",
+      END_TIME: "2026-12-06T23:59:59+07:00",
+      SUBTEST_PBM_NAME: "Pemahaman Bacaan dan Menulis (Ide Pokok)"
+    };
+
+    // Masukkan URL Web App Google Apps Script hasil deploy di bawah ini:
+    const GOOGLE_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzc5E35y1LjbH2Hlap3ghR2WUKBYm3B7NX8dzWN1f0nL90E2k7UPhye2FwLA7wP65yqHw/exec";
+
+    /**
+     * =========================================================================
+     * 2. BANK DATA SOAL TAHAP 1 (70 SOAL KONSEP BAHASA INDONESIA - BAGIAN A-J)
+     * =========================================================================
+     */
+    const STAGE1_SECTIONS = [
+      {
+        code: "A",
+        title: "Bagian A: Morfologi (Kelas Kata)",
+        range: [1, 7],
+        anchorId: 4,
+        fallbackOrder: [4, 3, 2, 1, 7, 6, 5],
+        timeLimit: 30
+      },
+      {
+        code: "B",
+        title: "Bagian B: Morfologi (Pembentukan Kata & Imbuhan)",
+        range: [8, 14],
+        anchorId: 12,
+        fallbackOrder: [12, 11, 10, 9, 8, 14, 13],
+        timeLimit: 30
+      },
+      {
+        code: "C",
+        title: "Bagian C: Semantik dan Makna Kata",
+        range: [15, 21],
+        anchorId: 18,
+        fallbackOrder: [18, 17, 16, 15, 21, 20, 19],
+        timeLimit: 30
+      },
+      {
+        code: "D",
+        title: "Bagian D: Satuan Frasa dan Hukum D-M",
+        range: [22, 28],
+        anchorId: 24,
+        fallbackOrder: [24, 23, 22, 28, 27, 26, 25],
+        timeLimit: 50
+      },
+      {
+        code: "E",
+        title: "Bagian E: Konjungsi (Kata Penghubung)",
+        range: [29, 35],
+        anchorId: 32,
+        fallbackOrder: [32, 31, 30, 29, 35, 34, 33],
+        timeLimit: 50
+      },
+      {
+        code: "F",
+        title: "Bagian F: Struktur dan Pola Tata Kalimat",
+        range: [36, 42],
+        anchorId: 36,
+        fallbackOrder: [36, 42, 41, 40, 39, 38, 37],
+        timeLimit: 50
+      },
+      {
+        code: "G",
+        title: "Bagian G: Kalimat Efektif",
+        range: [43, 49],
+        anchorId: 43,
+        fallbackOrder: [43, 49, 48, 47, 46, 45, 44],
+        timeLimit: 60
+      },
+      {
+        code: "H",
+        title: "Bagian H: Kaidah Ejaan (EYD V)",
+        range: [50, 56],
+        anchorId: 50,
+        fallbackOrder: [50, 56, 55, 54, 53, 52, 51],
+        timeLimit: 60
+      },
+      {
+        code: "I",
+        title: "Bagian I: Penalaran Hubungan Kata (Analogi)",
+        range: [57, 63],
+        anchorId: 61,
+        fallbackOrder: [61, 60, 59, 58, 57, 63, 62],
+        timeLimit: 75
+      },
+      {
+        code: "J",
+        title: "Bagian J: Bahasa Artifisial",
+        range: [64, 70],
+        anchorId: 68,
+        fallbackOrder: [68, 67, 66, 65, 64, 70, 69],
+        timeLimit: 75
+      }
+    ];
+
+    const STAGE1_QUESTIONS = [
+      // Bagian A (1-7)
+      {
+        id: 1,
+        section: "A",
+        topic: "Morfologi: Kelas Kata",
+        text: "Kelompok kata di bawah ini yang seluruhnya merupakan kata benda (nomina) adalah...",
+        options: {
+          A: "Keadilan, bijaksana, harapan",
+          B: "Berjalan, gedung, jembatan",
+          C: "Kejujuran, angin, kertas",
+          D: "Sangat, ilmu, waktu",
+          E: "Damai, sekolah, udara"
+        },
+        answer: "C"
+      },
+      {
+        id: 2,
+        section: "A",
+        topic: "Morfologi: Kelas Kata",
+        text: "Kata berikut yang berkedudukan sebagai kata kerja (verba) adalah...",
+        options: {
+          A: "Membaca",
+          B: "Indah",
+          C: "Kemarin",
+          D: "Meja",
+          E: "Sangat"
+        },
+        answer: "A"
+      },
+      {
+        id: 3,
+        section: "A",
+        topic: "Morfologi: Kelas Kata",
+        text: "Kelompok kata di bawah ini yang seluruhnya merupakan kata sifat (adjektiva) adalah...",
+        options: {
+          A: "Tinggi, berlari, luas",
+          B: "Sabar, meja, bersih",
+          C: "Cepat, pohon, dingin",
+          D: "Rajin, menulis, ramah",
+          E: "Tulus, sepi, tangguh"
+        },
+        answer: "E"
+      },
+      {
+        id: 4,
+        section: "A",
+        topic: "Morfologi: Kelas Kata",
+        text: "Kata bercetak miring yang tergolong ke dalam kelas kata keterangan (adverbia) terdapat pada kalimat...",
+        options: {
+          A: "Ayah membeli <em>sepeda</em> baru untuk adik.",
+          B: "Siswa kelas dua belas <em>sering</em> berdiskusi di perpustakaan.",
+          C: "Gedung pertemuan itu tampak <em>megah</em> dari kejauhan.",
+          D: "Ibu <em>memasak</em> sayur bayam di dapur.",
+          E: "Adik menyimpan pensil di <em>dalam</em> kotak kayu."
+        },
+        answer: "B"
+      },
+      {
+        id: 5,
+        section: "A",
+        topic: "Morfologi: Kelas Kata",
+        text: "Kata yang berfungsi sebagai kata bilangan (numeralia) terdapat pada kalimat...",
+        options: {
+          A: "Para petani memanen padi dengan penuh semangat.",
+          B: "Udara pagi di lereng gunung terasa sangat sejuk.",
+          C: "Kakak sedang merapikan berkas laporan di meja kerja.",
+          D: "Pelari asal Jawa Barat itu meraih juara kedua tingkat nasional.",
+          E: "Hujan deras mengguyur kawasan perkotaan sejak sore hari."
+        },
+        answer: "D"
+      },
+      {
+        id: 6,
+        section: "A",
+        topic: "Morfologi: Kelas Kata",
+        text: "Kata bercetak miring yang berkedudukan sebagai kata ganti (pronomina) terdapat pada kalimat...",
+        options: {
+          A: "Buku catatan yang tertinggal di meja <em>itu</em> milik Rina.",
+          B: "Petani menanam <em>padi</em> di sawah tadah hujan.",
+          C: "Suara gemericik air sungai terdengar <em>jernih</em>.",
+          D: "Mereka <em>telah</em> menyelesaikan proyek penelitian ilmiah.",
+          E: "Paman memetik <em>empat</em> buah mangga harum manis."
+        },
+        answer: "A"
+      },
+      {
+        id: 7,
+        section: "A",
+        topic: "Morfologi: Kelas Kata",
+        text: "Kata bercetak miring yang berfungsi sebagai kata depan (preposisi) terdapat pada kalimat...",
+        options: {
+          A: "Adik tetap berangkat ke sekolah <em>walaupun</em> hujan gerimis.",
+          B: "Pemandangan matahari terbit itu <em>amat</em> memukau.",
+          C: "Rombongan wisatawan baru saja tiba <em>dari</em> Pulau Bali.",
+          D: "Kami <em>akan</em> mengunjungi museum sejarah pekan depan.",
+          E: "Kucing anggora itu melompat <em>lincah</em> ke atas sofa."
+        },
+        answer: "C"
+      },
+
+      // Bagian B (8-14)
+      {
+        id: 8,
+        section: "B",
+        topic: "Morfologi: Pembentukan Kata & Imbuhan",
+        text: "Kata dasar dari bentuk kata berimbuhan <em>mengesampingkan</em> adalah...",
+        options: {
+          A: "Sampingkan",
+          B: "Samping",
+          C: "Kesamping",
+          D: "Mengesamping",
+          E: "Kesampingan"
+        },
+        answer: "B"
+      },
+      {
+        id: 9,
+        section: "B",
+        topic: "Morfologi: Pembentukan Kata & Imbuhan",
+        text: "Bentuk kata berimbuhan <em>ber-</em> yang menyatakan makna \"memakai atau mengenakan\" terdapat pada kalimat...",
+        options: {
+          A: "Kapal pesiar itu berlabuh di pelabuhan utama.",
+          B: "Adik belajar berhitung menggunakan sempoa kayu.",
+          C: "Petani itu bertanam jagung di lahan perkebunan.",
+          D: "Seluruh peserta upacara wajib berdasi rapi sesuai aturan.",
+          E: "Pohon mangga di halaman rumah mulai berbuah lebat."
+        },
+        answer: "D"
+      },
+      {
+        id: 10,
+        section: "B",
+        topic: "Morfologi: Pembentukan Kata & Imbuhan",
+        text: "Bentuk kata berimbuhan <em>me-i</em> yang menyatakan makna \"memberi atau membubuhi\" terdapat pada kalimat...",
+        options: {
+          A: "Para pendaki menuruni lereng gunung dengan hati-hati.",
+          B: "Polisi menginterogasi saksi mata peristiwa kecelakaan.",
+          C: "Rombongan tamu memasuki ruang sidang utama.",
+          D: "Petugas keamanan mengawasi area parkir pusat perbelanjaan.",
+          E: "Ibu menggarami adonan sayur agar rasanya lebih gurih."
+        },
+        answer: "E"
+      },
+      {
+        id: 11,
+        section: "B",
+        topic: "Morfologi: Pembentukan Kata & Imbuhan",
+        text: "Bentuk kata berimbuhan <em>ke-an</em> yang menyatakan makna \"terlampau atau terlalu\" terdapat pada kalimat...",
+        options: {
+          A: "Celana panjang milik adik terlihat kebesaran saat dipakai.",
+          B: "Kerukunan warga desa mencerminkan kedamaian hidup bermasyarakat.",
+          C: "Para atlet berjuang demi mengharumkan nama baik kerajaan.",
+          D: "Kebersihan lingkungan sekolah menjadi tanggung jawab bersama.",
+          E: "Kedatangan rombongan pejabat disambut tarian tradisional."
+        },
+        answer: "A"
+      },
+      {
+        id: 12,
+        section: "B",
+        topic: "Morfologi: Pembentukan Kata & Imbuhan",
+        text: "Bentuk kata turunan berawalan <em>me-</em> yang tepat menurut kaidah peluluhan bunyi adalah...",
+        options: {
+          A: "Mensukseskan",
+          B: "Menterjemahkan",
+          C: "Memengaruhi",
+          D: "Mempengaruhi",
+          E: "Mentolerir"
+        },
+        answer: "C"
+      },
+      {
+        id: 13,
+        section: "B",
+        topic: "Morfologi: Pembentukan Kata & Imbuhan",
+        text: "Bentuk kata berimbuhan <em>se-</em> yang menyatakan makna \"sama atau serupa\" terdapat pada kalimat...",
+        options: {
+          A: "Ayah membeli sekotak kue bolu untuk buah tangan.",
+          B: "Wajah anak kembar itu tampak serupa bagai pinang dibelah dua.",
+          C: "Seluruh siswa berkumpul di aula utama sejak pagi hari.",
+          D: "Paman tinggal serumah dengan kakek sejak tahun lalu.",
+          E: "Petani memanen padi setahun sekali pada musim kemarau."
+        },
+        answer: "B"
+      },
+      {
+        id: 14,
+        section: "B",
+        topic: "Morfologi: Pembentukan Kata & Imbuhan",
+        text: "Penulisan bentuk terikat yang tepat menurut kaidah ejaan baku terdapat pada kalimat...",
+        options: {
+          A: "Kegiatan ekstra kurikuler melatih bakat kepemimpinan siswa.",
+          B: "Pemerintah menyalurkan bantuan bagi masyarakat tuna netra.",
+          C: "Pejabat purna bakti itu menerima penghargaan pengabdian.",
+          D: "Gedung perkantoran itu dilengkapi ruang rapat semiterbuka.",
+          E: "Lembaga penelitian mengadakan seminar multi disiplin ilmu."
+        },
+        answer: "D"
+      },
+
+      // Bagian C (15-21)
+      {
+        id: 15,
+        section: "C",
+        topic: "Semantik dan Makna Kata",
+        text: "Kata <em>panas</em> yang digunakan dalam makna kiasan (konotatif) terdapat pada kalimat...",
+        options: {
+          A: "Air di dalam ketel mendidih karena dipanaskan di atas kompor.",
+          B: "Suhu udara siang hari terasa sangat panas di pesisir pantai.",
+          C: "Adik mengompres dahi karena badannya terasa panas sejak malam.",
+          D: "Pasir pantai terasa panas saat diinjak tanpa alas kaki.",
+          E: "Suasana rapat pengurus koperasi mendadak panas akibat perbedaan pendapat."
+        },
+        answer: "E"
+      },
+      {
+        id: 16,
+        section: "C",
+        topic: "Semantik dan Makna Kata",
+        text: "Pasangan kata berikut yang memiliki hubungan pertentangan makna (antonim) adalah...",
+        options: {
+          A: "Pakar - Ahli",
+          B: "Optimistis - Pesimistis",
+          C: "Lugas - Polos",
+          D: "Cermat - Teliti",
+          E: "Lazim - Umum"
+        },
+        answer: "B"
+      },
+      {
+        id: 17,
+        section: "C",
+        topic: "Semantik dan Makna Kata",
+        text: "Kata <em>buah</em> yang bermakna \"hasil karya atau pikiran\" terdapat pada kalimat...",
+        options: {
+          A: "Pohon mangga di depan rumah mulai berbuah sangat lebat.",
+          B: "Ibu membeli buah apel dan jeruk di pasar tradisional.",
+          C: "Pedagang itu menata aneka buah segar di atas keranjang.",
+          D: "Novel sejarah tersebut merupakan buah pena sastrawan terkenal.",
+          E: "Kelelawar pemakan buah terbang mencari makan pada malam hari."
+        },
+        answer: "D"
+      },
+      {
+        id: 18,
+        section: "C",
+        topic: "Semantik dan Makna Kata",
+        text: "Bentuk kata ulang yang menyatakan makna \"saling atau berbalasan\" terdapat pada kalimat...",
+        options: {
+          A: "Kedua sahabat lama itu berpeluk-pelukan saat bertemu di stasiun.",
+          B: "Pepohonan rindang tumbuh subur di sepanjang tepi jalan raya.",
+          C: "Anak-anak bermain layang-layang di tanah lapang sore hari.",
+          D: "Adik berjalan perlahan-lahan melewati jembatan kayu yang licin.",
+          E: "Ibu membeli sayur-mayur segar di pasar pagi bersama bibi."
+        },
+        answer: "A"
+      },
+      {
+        id: 19,
+        section: "C",
+        topic: "Semantik dan Makna Kata",
+        text: "Kata bercetak miring yang mengalami penghalusan makna (ameliorasi) terdapat pada kalimat...",
+        options: {
+          A: "Komplotan <em>maling</em> itu berhasil ditangkap warga dini hari tadi.",
+          B: "Petugas menertibkan para <em>gelandangan</em> di kawasan persimpangan.",
+          C: "Pemerintah menyediakan fasilitas khusus bagi para <em>pramuwisma</em>.",
+          D: "Kawanan <em>perampok</em> bersenjata tajam melarikan diri ke hutan.",
+          E: "Terdakwa kasus korupsi itu dijebloskan ke dalam <em>penjara</em>."
+        },
+        answer: "C"
+      },
+      {
+        id: 20,
+        section: "C",
+        topic: "Semantik dan Makna Kata",
+        text: "Pasangan kata berikut yang memiliki hubungan persamaan makna (sinonim) adalah...",
+        options: {
+          A: "Pro - Kontra",
+          B: "Abstrak - Konkret",
+          C: "Mayor - Minor",
+          D: "Aktif - Pasif",
+          E: "Eksplisit - Tersurat"
+        },
+        answer: "E"
+      },
+      {
+        id: 21,
+        section: "C",
+        topic: "Semantik dan Makna Kata",
+        text: "Kata bercetak miring yang mengalami penurunan nilai rasa (peyorasi) terdapat pada kalimat...",
+        options: {
+          A: "Pihak sekolah mengundang <em>orang tua</em> murid untuk rapat komite.",
+          B: "Pria itu tega menelantarkan <em>bini</em> dan ketiga anaknya di kampung.",
+          C: "Rumah sakit menyediakan ruang tunggu nyaman bagi <em>keluarga</em> pasien.",
+          D: "Petugas medis merawat pasien <em>lanjut usia</em> dengan penuh kesabaran.",
+          E: "Pemerintah memberdayakan para <em>pekerja seni</em> tradisional daerah."
+        },
+        answer: "B"
+      },
+
+      // Bagian D (22-28)
+      {
+        id: 22,
+        section: "D",
+        topic: "Satuan Frasa dan Hukum D-M",
+        text: "Kelompok kata berikut yang susunannya mematuhi hukum Diterangkan-Menerangkan (D-M) adalah...",
+        options: {
+          A: "Rumah sakit",
+          B: "Sangat indah",
+          C: "Akan berangkat",
+          D: "Belum selesai",
+          E: "Terlalu mahal"
+        },
+        answer: "A"
+      },
+      {
+        id: 23,
+        section: "D",
+        topic: "Satuan Frasa dan Hukum D-M",
+        text: "Kelompok kata berikut yang susunannya menyalahi kaidah hukum Diterangkan-Menerangkan (D-M) adalah...",
+        options: {
+          A: "Buku tulis",
+          B: "Meja kerja",
+          C: "Bumiputra",
+          D: "Kursi roda",
+          E: "Kacamata hitam"
+        },
+        answer: "C"
+      },
+      {
+        id: 24,
+        section: "D",
+        topic: "Satuan Frasa dan Hukum D-M",
+        text: "Perhatikan frasa berikut!<br><em>\"sebuah jembatan gantung berkonstruksi baja yang sangat kokoh\"</em><br>Unsur inti dari frasa di atas adalah...",
+        options: {
+          A: "gantung",
+          B: "baja",
+          C: "kokoh",
+          D: "jembatan",
+          E: "konstruksi"
+        },
+        answer: "D"
+      },
+      {
+        id: 25,
+        section: "D",
+        topic: "Satuan Frasa dan Hukum D-M",
+        text: "Frasa berikut yang kedua unsurnya berkedudukan setara (koordinatif) adalah...",
+        options: {
+          A: "Gunung tinggi",
+          B: "Pulang pergi",
+          C: "Baju baru",
+          D: "Gedung bertingkat",
+          E: "Air jernih"
+        },
+        answer: "B"
+      },
+      {
+        id: 26,
+        section: "D",
+        topic: "Satuan Frasa dan Hukum D-M",
+        text: "Frasa bercetak miring yang bermakna idiomatis (ungkapan kias) terdapat pada kalimat...",
+        options: {
+          A: "Ayah mencuci <em>tangan kanan</em> sebelum menyantap makan malam.",
+          B: "Adik menyimpan uang saku di dalam <em>saku baju</em> seragam.",
+          C: "Petugas memeriksa kelengkapan <em>surat jalan</em> kendaraan logistik.",
+          D: "Ibu menjemur <em>kain putih</em> di halaman belakang rumah.",
+          E: "Pengusaha sukses itu dikenal sangat <em>ringan tangan</em> membantu sesama."
+        },
+        answer: "E"
+      },
+      {
+        id: 27,
+        section: "D",
+        topic: "Satuan Frasa dan Hukum D-M",
+        text: "Kelompok kata di bawah ini yang seluruhnya berkategori sebagai frasa verba (frasa kerja) adalah...",
+        options: {
+          A: "Sedang belajar, telah tiba, akan berangkat",
+          B: "Sangat luas, amat tinggi, luar biasa indah",
+          C: "Meja kayu, rumah batu, sepatu kulit",
+          D: "Di pasar, ke sekolah, dari kantor",
+          E: "Lima ekor, tiga buah, dua ikat"
+        },
+        answer: "A"
+      },
+      {
+        id: 28,
+        section: "D",
+        topic: "Satuan Frasa dan Hukum D-M",
+        text: "Frasa berikut yang unsur penjelasnya mendahului unsur intinya (berpola M-D) adalah...",
+        options: {
+          A: "Pintu gerbang",
+          B: "Kamar mandi",
+          C: "Sudah makan",
+          D: "Lapangan bola",
+          E: "Taman bunga"
+        },
+        answer: "C"
+      },
+
+      // Bagian E (29-35)
+      {
+        id: 29,
+        section: "E",
+        topic: "Konjungsi (Kata Penghubung)",
+        text: "Konjungsi berikut yang berfungsi menghubungkan kalimat dengan kalimat sebelumnya (antarkalimat) dan wajib diikuti tanda koma di awal kalimat adalah...",
+        options: {
+          A: "Tetapi",
+          B: "Akibatnya",
+          C: "Sehingga",
+          D: "Melainkan",
+          E: "Padahal"
+        },
+        answer: "B"
+      },
+      {
+        id: 30,
+        section: "E",
+        topic: "Konjungsi (Kata Penghubung)",
+        text: "Pasangan konjungsi korelatif yang tepat penggunaannya terdapat pada kalimat...",
+        options: {
+          A: "Baik guru maupun dengan siswa wajib hadir dalam upacara bendera.",
+          B: "Tidak hanya cerdas, melainkan ia juga santun kepada orang tua.",
+          C: "Bukan hanya mahal, tetapi barang itu juga sulit ditemukan.",
+          D: "Jangankan berlari kencang, berjalan kaki pun ia merasa kelelahan.",
+          E: "Antara kakak dan dengan adik memiliki hobi yang sangat berbeda."
+        },
+        answer: "D"
+      },
+      {
+        id: 31,
+        section: "E",
+        topic: "Konjungsi (Kata Penghubung)",
+        text: "Kalimat yang paling tepat dilengkapi dengan konjungsi subordinatif waktu \"ketika\" adalah...",
+        options: {
+          A: "Lampu ruang tamu tiba-tiba padam ... kami sedang belajar bersama.",
+          B: "Kamu harus giat berlatih ... ingin memenangkan perlombaan ini.",
+          C: "Ayah tetap berangkat bekerja ... kondisi cuaca sedang mendung.",
+          D: "Adik tidak masuk sekolah ... sedang mengalami demam tinggi.",
+          E: "Para petani mengairi sawah ... tanaman padi tumbuh subur."
+        },
+        answer: "A"
+      },
+      {
+        id: 32,
+        section: "E",
+        topic: "Konjungsi (Kata Penghubung)",
+        text: "Penggunaan konjungsi pada awal kalimat mandiri yang salah terdapat pada kalimat...",
+        options: {
+          A: "Oleh karena itu, seluruh warga diimbau menjaga kebersihan lingkungan.",
+          B: "Namun, keputusan rapat tersebut masih menunggu persetujuan ketua.",
+          C: "Dengan demikian, program kerja tahunan dapat segera dilaksanakan.",
+          D: "Selain itu, panitia juga menyediakan layanan kesehatan gratis.",
+          E: "Karena jalanan menuju lokasi acara tergenang banjir cukup tinggi."
+        },
+        answer: "E"
+      },
+      {
+        id: 33,
+        section: "E",
+        topic: "Konjungsi (Kata Penghubung)",
+        text: "Kalimat berikut yang memuat penggunaan konjungsi pertentangan \"melainkan\" secara tepat adalah...",
+        options: {
+          A: "Adik bukan membeli buku cerita, tetapi membeli alat tulis.",
+          B: "Ia tidak pandai berenang, melainkan sangat mahir bermain tenis.",
+          C: "Benda yang jatuh dari atap itu bukan batu, melainkan buah kelapa.",
+          D: "Cuaca hari ini tidak cerah, melainkan mendung sejak pagi hari.",
+          E: "Kakak bukan malas belajar, tetapi sedang kurang enak badan."
+        },
+        answer: "C"
+      },
+      {
+        id: 34,
+        section: "E",
+        topic: "Konjungsi (Kata Penghubung)",
+        text: "Kalimat yang paling tepat dilengkapi dengan konjungsi konsesif \"walaupun\" adalah...",
+        options: {
+          A: "Kami menunda keberangkatan ... kabut tebal menyelimuti bandara.",
+          B: "Tim penyelamat terus mencari korban ... hujan turun sangat deras.",
+          C: "Siswa wajib membaca petunjuk soal ... mulai mengerjakan ujian.",
+          D: "Ibu menyalakan kompor gas ... merebus air minum keluarga.",
+          E: "Paman membeli tiket kereta ... ia dapat pulang kampung besok."
+        },
+        answer: "B"
+      },
+      {
+        id: 35,
+        section: "E",
+        topic: "Konjungsi (Kata Penghubung)",
+        text: "Perhatikan kutipan wacana rumpang berikut!<br><em>\"Perpustakaan daerah kini menyediakan ribuan koleksi buku digital gratis. [...], pengelola juga menambah fasilitas ruang baca berpendingin udara.\"</em><br>Konjungsi antarkalimat penanda penambahan yang paling tepat untuk mengisi bagian rumpang adalah...",
+        options: {
+          A: "Sebaliknya",
+          B: "Namun",
+          C: "Oleh sebab itu",
+          D: "Di samping itu",
+          E: "Akan tetapi"
+        },
+        answer: "D"
+      },
+
+      // Bagian F (36-42)
+      {
+        id: 36,
+        section: "F",
+        topic: "Struktur dan Pola Tata Kalimat",
+        text: "Perhatikan kalimat berikut!<br><em>\"Pada setiap akhir pekan keluarga besar kami selalu berkumpul di rumah nenek.\"</em><br>Subjek dari kalimat tersebut adalah...",
+        options: {
+          A: "Keluarga besar kami",
+          B: "Pada setiap akhir pekan",
+          C: "Selalu berkumpul",
+          D: "Di rumah nenek",
+          E: "Rumah nenek"
+        },
+        answer: "A"
+      },
+      {
+        id: 37,
+        section: "F",
+        topic: "Struktur dan Pola Tata Kalimat",
+        text: "Perhatikan kalimat berikut!<br><em>\"Para peneliti muda dari universitas itu sedang menguji sampel air sungai.\"</em><br>Predikat dari kalimat di atas adalah...",
+        options: {
+          A: "Para peneliti muda",
+          B: "Dari universitas itu",
+          C: "Sampel air sungai",
+          D: "Air sungai",
+          E: "Sedang menguji"
+        },
+        answer: "E"
+      },
+      {
+        id: 38,
+        section: "F",
+        topic: "Struktur dan Pola Tata Kalimat",
+        text: "Unsur yang berkedudukan sebagai pelengkap (bukan objek) terdapat pada kalimat...",
+        options: {
+          A: "Kakak menyiram tanaman hias di teras rumah.",
+          B: "Ayah memperbaiki sepeda motor yang mogok.",
+          C: "Keputusan hakim itu berdasarkan bukti hukum yang sah.",
+          D: "Ibu memotong sayuran segar dengan pisau dapur.",
+          E: "Petugas memeriksa tiket penumpang sebelum masuk gerbong."
+        },
+        answer: "C"
+      },
+      {
+        id: 39,
+        section: "F",
+        topic: "Struktur dan Pola Tata Kalimat",
+        text: "Perhatikan kalimat berikut!<br><em>\"Saya sudah mengirimkan berkas lamaran kerja itu kemarin sore.\"</em><br>Bentuk pasif yang baku dari kalimat di atas adalah...",
+        options: {
+          A: "Berkas lamaran kerja itu sudah dikirimkan oleh saya kemarin sore.",
+          B: "Sudah dikirimkan berkas lamaran kerja itu kemarin sore oleh saya.",
+          C: "Kemarin sore saya sudah dikirimi berkas lamaran kerja itu.",
+          D: "Berkas lamaran kerja itu sudah saya kirimkan kemarin sore.",
+          E: "Berkas lamaran kerja itu mengirimkan saya kemarin sore."
+        },
+        answer: "D"
+      },
+      {
+        id: 40,
+        section: "F",
+        topic: "Struktur dan Pola Tata Kalimat",
+        text: "Kalimat berikut yang memiliki pola fungsi dasar yang sama dengan kalimat <em>\"Rombongan pendaki beristirahat di pos pendakian kedua\"</em> adalah...",
+        options: {
+          A: "Para wisatawan berfoto di depan gerbang candi.",
+          B: "Petani menanam bibit padi unggul di sawah.",
+          C: "Ibu membelikan adik tas sekolah baru.",
+          D: "Kepala sekolah menyampaikan sambutan singkat.",
+          E: "Kakak saya adalah seorang arsitek muda."
+        },
+        answer: "A"
+      },
+      {
+        id: 41,
+        section: "F",
+        topic: "Struktur dan Pola Tata Kalimat",
+        text: "Kalimat berikut yang memiliki pola fungsi Subjek - Predikat - Objek - Pelengkap (S-P-O-Pel) adalah...",
+        options: {
+          A: "Adik tidur nyenyak di kamar depan.",
+          B: "Ayah membelikan adik sepeda lipat baru.",
+          C: "Ibu memasak nasi goreng di dapur.",
+          D: "Burung merpati terbang tinggi di angkasa.",
+          E: "Pemerintah meresmikan jalan tol baru kemarin."
+        },
+        answer: "B"
+      },
+      {
+        id: 42,
+        section: "F",
+        topic: "Struktur dan Pola Tata Kalimat",
+        text: "Unsur bercetak miring yang menduduki fungsi sebagai keterangan alat dalam kalimat adalah...",
+        options: {
+          A: "Peserta ujian mengerjakan soal <em>dengan teliti</em>.",
+          B: "Rombongan tamu tiba <em>pada pagi hari</em>.",
+          C: "Para siswa berdiskusi <em>di ruang laboratorium</em>.",
+          D: "Ayah pergi ke kantor <em>bersama rekan kerjanya</em>.",
+          E: "Petani membajak lahan sawah <em>menggunakan traktor</em>."
+        },
+        answer: "E"
+      },
+
+      // Bagian G (43-49)
+      {
+        id: 43,
+        section: "G",
+        topic: "Kalimat Efektif",
+        text: "Pernyataan di bawah ini yang bukan merupakan kalimat lengkap karena kehilangan unsur predikat adalah...",
+        options: {
+          A: "Jembatan gantung itu menghubungkan dua desa terpencil.",
+          B: "Dua desa terpencil dihubungkan oleh jembatan gantung itu.",
+          C: "Di antara dua desa terpencil membentang jembatan gantung.",
+          D: "Jembatan gantung yang menghubungkan dua desa terpencil di lereng gunung itu.",
+          E: "Pembangunan jembatan gantung itu mempermudah akses warga."
+        },
+        answer: "D"
+      },
+      {
+        id: 44,
+        section: "G",
+        topic: "Kalimat Efektif",
+        text: "Kalimat berikut yang strukturnya rancu karena kehilangan subjek adalah...",
+        options: {
+          A: "Dalam rapat koordinasi tersebut membahas rencana pembangunan pasar.",
+          B: "Rapat koordinasi tersebut membahas rencana pembangunan pasar.",
+          C: "Dalam rapat koordinasi tersebut dibahas rencana pembangunan pasar.",
+          D: "Para peserta rapat membahas rencana pembangunan pasar desa.",
+          E: "Rencana pembangunan pasar dibahas dalam rapat koordinasi tersebut."
+        },
+        answer: "A"
+      },
+      {
+        id: 45,
+        section: "G",
+        topic: "Kalimat Efektif",
+        text: "Kalimat berikut yang terbebas dari pemborosan kata (pleonasme) adalah...",
+        options: {
+          A: "Para tamu undangan sekalian dimohon memasuki ruang acara.",
+          B: "Adik mundur ke belakang saat melihat anjing galak itu.",
+          C: "Seluruh peserta wajib hadir tiga puluh menit sebelum ujian dimulai.",
+          D: "Kami berjuang demi untuk meraih prestasi terbaik tahun ini.",
+          E: "Sejak dari pagi hari hujan deras mengguyur kawasan kota."
+        },
+        answer: "C"
+      },
+      {
+        id: 46,
+        section: "G",
+        topic: "Kalimat Efektif",
+        text: "Kalimat yang memenuhi kaidah kesejajaran bentuk (paralelisme) adalah...",
+        options: {
+          A: "Tahapan penelitian meliputi observasi, mengolah data, dan penyimpulan.",
+          B: "Tugas panitia adalah mencatat peserta, pembagian modul, dan mengawasi ruang.",
+          C: "Kegiatan bakti sosial mencakup pembersihan selokan, menanam pohon, dan pengecatan.",
+          D: "Siswa diharapkan aktif membaca buku, berdiskusi, dan penulisan ringkasan.",
+          E: "Program penghijauan meliputi pembibitan tanaman, penanaman pohon, dan pemeliharaan lahan."
+        },
+        answer: "E"
+      },
+      {
+        id: 47,
+        section: "G",
+        topic: "Kalimat Efektif",
+        text: "Kalimat berikut yang nalar semantiknya tidak logis adalah...",
+        options: {
+          A: "Pengendara sepeda motor wajib mengenakan helm standar nasional.",
+          B: "Untuk mempersingkat waktu, kita langsung menuju acara inti.",
+          C: "Dokter menyarankan pasien agar beristirahat secara teratur.",
+          D: "Petugas pemadam kebakaran berhasil menjinakkan kobaran api.",
+          E: "Panitia membagikan sertifikat kepada seluruh peserta seminar."
+        },
+        answer: "B"
+      },
+      {
+        id: 48,
+        section: "G",
+        topic: "Kalimat Efektif",
+        text: "Kalimat berikut yang memuat bentuk kata berimbuhan rancu (kontaminasi) adalah...",
+        options: {
+          A: "Mereka saling berjabat tangan setelah pertandingan usai.",
+          B: "Petugas mengesampingkan urusan pribadi demi tugas negara.",
+          C: "Pihak sekolah memberitahukan jadwal ujian kepada orang tua.",
+          D: "Anak itu berulang-ulang kali mengetuk pintu rumah tetangganya.",
+          E: "Pemerintah berupaya meningkatkan mutu pendidikan nasional."
+        },
+        answer: "D"
+      },
+      {
+        id: 49,
+        section: "G",
+        topic: "Kalimat Efektif",
+        text: "Kalimat berikut yang paling hemat dan efektif adalah...",
+        options: {
+          A: "Karena tidak diundang, Rina tidak menghadiri pesta ulang tahun itu.",
+          B: "Karena Rina tidak diundang, maka Rina tidak menghadiri pesta itu.",
+          C: "Dia memakai baju berwarna merah muda saat menghadiri acara itu.",
+          D: "Bunga mawar itu adalah merupakan tanaman hias kesayangan ibu.",
+          E: "Hadirin semua dimohon berdiri sejenak untuk menyanyikan lagu kebangsaan."
+        },
+        answer: "A"
+      },
+
+      // Bagian H (50-56)
+      {
+        id: 50,
+        section: "H",
+        topic: "Kaidah Ejaan (EYD V)",
+        text: "Penulisan kata depan atau awalan <em>di</em> yang salah terdapat pada kalimat...",
+        options: {
+          A: "Seluruh arsip dokumen penting disimpan di dalam brankas besi.",
+          B: "Pertandingan final bulu tangkis diselenggarakan di gedung olahraga.",
+          C: "Kue bolu pandan itu dipanggang didalam oven selama empat puluh menit.",
+          D: "Para wisatawan berkumpul di tepi pantai menunggu matahari terbit.",
+          E: "Naskah pidato kenegaraan telah disusun oleh tim sekretariat."
+        },
+        answer: "C"
+      },
+      {
+        id: 51,
+        section: "H",
+        topic: "Kaidah Ejaan (EYD V)",
+        text: "Penulisan huruf kapital nama diri geografi yang tepat menurut kaidah EYD V terdapat pada kalimat...",
+        options: {
+          A: "Ibu membeli oleh-oleh khas berupa jeruk Bali dan salak Pondoh.",
+          B: "Perahu motor itu berlayar menyusuri aliran sungai Musi.",
+          C: "Puncak gunung Semeru tampak diselimuti awan tipis pagi ini.",
+          D: "Ayah mengenakan kemeja motif batik Pekalongan saat rapat.",
+          E: "Rombongan pendaki menyeberangi Selat Bali menggunakan kapal feri."
+        },
+        answer: "E"
+      },
+      {
+        id: 52,
+        section: "H",
+        topic: "Kaidah Ejaan (EYD V)",
+        text: "Penggunaan huruf kapital pada nama jabatan yang tepat menurut kaidah EYD V terdapat pada kalimat...",
+        options: {
+          A: "Kemarin Presiden meresmikan bendungan baru di Provinsi Jawa Barat.",
+          B: "Gubernur Jawa Barat meninjau langsung lokasi perbaikan jalan raya.",
+          C: "Ayah berobat ke dokter Spesialis saraf di rumah sakit daerah.",
+          D: "Kakak bercita-cita menjadi seorang Dokter bedah yang andal.",
+          E: "Pertemuan itu dihadiri oleh beberapa Gubernur dari berbagai provinsi."
+        },
+        answer: "B"
+      },
+      {
+        id: 53,
+        section: "H",
+        topic: "Kaidah Ejaan (EYD V)",
+        text: "Penggunaan tanda koma (,) sebelum kata penghubung pertentangan yang tepat terdapat pada kalimat...",
+        options: {
+          A: "Adik ingin membeli sepeda baru tetapi tabungannya belum mencukupi.",
+          B: "Benda itu bukan emas murni melainkan logam kuningan berlapis cat.",
+          C: "Kakak gemar melukis pemandangan alam, sedangkan adik menyukai musik.",
+          D: "Mereka sudah berusaha maksimal namun hasil akhir belum memuaskan.",
+          E: "Rumah itu tampak sederhana dari luar, tetapi, bagian dalamnya sangat luas."
+        },
+        answer: "C"
+      },
+      {
+        id: 54,
+        section: "H",
+        topic: "Kaidah Ejaan (EYD V)",
+        text: "Penggunaan tanda koma setelah ungkapan penghubung antarkalimat yang tepat terdapat pada kalimat...",
+        options: {
+          A: "Oleh karena itu kita harus selalu menjaga kesehatan tubuh.",
+          B: "Akan tetapi rencana perjalanan tersebut terpaksa ditunda sementara.",
+          C: "Dengan demikian seluruh rangkaian acara telah selesai dilaksanakan.",
+          D: "Selain itu, perpustakaan juga menyediakan akses jurnal ilmiah daring.",
+          E: "Sebaliknya cuaca di wilayah pegunungan terasa sangat dingin."
+        },
+        answer: "D"
+      },
+      {
+        id: 55,
+        section: "H",
+        topic: "Kaidah Ejaan (EYD V)",
+        text: "Penggunaan tanda hubung (-) yang tepat menurut kaidah EYD V terdapat pada kalimat...",
+        options: {
+          A: "Lomba cerdas cermat tingkat SMA diselenggarakan se-Jawa Barat.",
+          B: "Tim bulu tangkis Indonesia berhasil meraih juara ke 2 dunia.",
+          C: "Warga wajib memperbarui data kependudukan pada KTP nya masing-masing.",
+          D: "Gedung berlantai dua puluh itu dibangun pada tahun 1990 an.",
+          E: "Ibu membeli oleh oleh khas daerah saat berkunjung ke Bandung."
+        },
+        answer: "A"
+      },
+      {
+        id: 56,
+        section: "H",
+        topic: "Kaidah Ejaan (EYD V)",
+        text: "Penulisan gabungan kata yang tepat menurut kaidah EYD V terdapat pada kalimat...",
+        options: {
+          A: "Setiap anggota tim wajib menjunjung tinggi nilai kerja-sama.",
+          B: "Panitia segera memberitahu perubahan jadwal kepada peserta.",
+          C: "Siswa dilatih untuk bertanggungjawab atas tugas kelompoknya.",
+          D: "Petani menyiapkan lahan pertanian menjelang masa pasca panen.",
+          E: "Penulis menyertakan daftar pustaka pada halaman akhir buku."
+        },
+        answer: "E"
+      },
+
+      // Bagian I (57-63)
+      {
+        id: 57,
+        section: "I",
+        topic: "Penalaran Hubungan Kata (Analogi)",
+        text: "GUNTING : KERTAS = GERGAJI : ...",
+        options: {
+          A: "Tukang",
+          B: "Kayu",
+          C: "Besi",
+          D: "Tajam",
+          E: "Bengkel"
+        },
+        answer: "B"
+      },
+      {
+        id: 58,
+        section: "I",
+        topic: "Penalaran Hubungan Kata (Analogi)",
+        text: "BAIT : PUISI = ADEGAN : ...",
+        options: {
+          A: "Panggung",
+          B: "Penonton",
+          C: "Sutradara",
+          D: "Drama",
+          E: "Naskah"
+        },
+        answer: "D"
+      },
+      {
+        id: 59,
+        section: "I",
+        topic: "Penalaran Hubungan Kata (Analogi)",
+        text: "VIRUS : PENYAKIT = GEMPA : ...",
+        options: {
+          A: "Reruntuhan",
+          B: "Lempeng",
+          C: "Getaran",
+          D: "Bencana",
+          E: "Seismograf"
+        },
+        answer: "A"
+      },
+      {
+        id: 60,
+        section: "I",
+        topic: "Penalaran Hubungan Kata (Analogi)",
+        text: "LABORATORIUM : ILMUWAN = OBSERVATORIUM : ...",
+        options: {
+          A: "Dokter",
+          B: "Arsitek",
+          C: "Astronom",
+          D: "Apoteker",
+          E: "Geolog"
+        },
+        answer: "C"
+      },
+      {
+        id: 61,
+        section: "I",
+        topic: "Penalaran Hubungan Kata (Analogi)",
+        text: "MELATI : BUNGA = BERINGIN : ...",
+        options: {
+          A: "Daun",
+          B: "Hutan",
+          C: "Akar",
+          D: "Rindang",
+          E: "Pohon"
+        },
+        answer: "E"
+      },
+      {
+        id: 62,
+        section: "I",
+        topic: "Penalaran Hubungan Kata (Analogi)",
+        text: "HANGAT : PANAS = GERIMIS : ...",
+        options: {
+          A: "Mendung",
+          B: "Badai",
+          C: "Payung",
+          D: "Basah",
+          E: "Awan"
+        },
+        answer: "B"
+      },
+      {
+        id: 63,
+        section: "I",
+        topic: "Penalaran Hubungan Kata (Analogi)",
+        text: "ULAT : KEPOMPONG = BAYI : ...",
+        options: {
+          A: "Lahir",
+          B: "Ibu",
+          C: "Susu",
+          D: "Balita",
+          E: "Tangis"
+        },
+        answer: "D"
+      },
+
+      // Bagian J (64-70)
+      {
+        id: 64,
+        section: "J",
+        topic: "Bahasa Artifisial",
+        text: "Perhatikan sistem bahasa buatan berikut!<br><code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>tara pino</code> = baju baru<br><code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>tara kumo</code> = baju lama<br><code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>sena pino</code> = sepatu baru<br>Berdasarkan perbandingan makna di atas, kata yang berarti \"lama\" adalah...",
+        options: {
+          A: "tara",
+          B: "pino",
+          C: "kumo",
+          D: "sena",
+          E: "tara sena"
+        },
+        answer: "C"
+      },
+      {
+        id: 65,
+        section: "J",
+        topic: "Bahasa Artifisial",
+        text: "Perhatikan pola bahasa buatan yang menerapkan urutan kata Menerangkan-Diterangkan berikut!<br><code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>mora vika</code> = rumah besar<br><code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>tali doro</code> = jalan kecil<br>Jika kata \"mobil\" adalah <em>kaza</em> dan kata \"cepat\" adalah <em>lumi</em>, maka terjemahan bahasa buatan untuk \"mobil cepat\" adalah...",
+        options: {
+          A: "kaza lumi",
+          B: "lumi-kaza-an",
+          C: "kaza-lumi",
+          D: "lumi-k kaza",
+          E: "lumi kaza"
+        },
+        answer: "E"
+      },
+      {
+        id: 66,
+        section: "J",
+        topic: "Bahasa Artifisial",
+        text: "Perhatikan data tata kata kode buatan berikut!<br><code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>tulis → pa-tulis</code> = penulis<br><code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>lukis → pa-lukis</code> = pelukis<br><code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>nyanyi → pa-nyanyi</code> = penyanyi<br><code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>lari → ...</code><br>Berdasarkan keteraturan imbuhan di atas, bentuk kata kode untuk menyatakan \"pelari\" adalah...",
+        options: {
+          A: "pa-lari",
+          B: "lari-pa",
+          C: "pe-lari",
+          D: "lari-an",
+          E: "la-lari"
+        },
+        answer: "A"
+      },
+      {
+        id: 67,
+        section: "J",
+        topic: "Bahasa Artifisial",
+        text: "Perhatikan data bahasa kode berikut!<br><code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>makan → makan-ra</code> = tempat makan<br><code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>tidur → tidur-ra</code> = tempat tidur<br><code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>duduk → duduk-ra</code> = tempat duduk<br><code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>main → ...</code><br>Berdasarkan sistem tata bahasa buatan tersebut, kata untuk menyatakan makna \"tempat bermain\" adalah...",
+        options: {
+          A: "ra-main",
+          B: "main-ra",
+          C: "ber-main",
+          D: "main-an",
+          E: "ma-main"
+        },
+        answer: "B"
+      },
+      {
+        id: 68,
+        section: "J",
+        topic: "Bahasa Artifisial",
+        text: "Perhatikan kalimat dalam bahasa artifisial sederhana berikut!<br><code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>kila nomu bera</code> = adik minum susu<br><code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>kila nomu teha</code> = adik minum teh<br><code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>raka nomu bera</code> = kakak minum susu<br>Berdasarkan sistem penyusunan kata di atas, terjemahan untuk kalimat \"kakak minum teh\" adalah...",
+        options: {
+          A: "kila nomu teha",
+          B: "raka nomu bera",
+          C: "teha nomu raka",
+          D: "raka nomu teha",
+          E: "nomu raka teha"
+        },
+        answer: "D"
+      },
+      {
+        id: 69,
+        section: "J",
+        topic: "Bahasa Artifisial",
+        text: "Perhatikan sistem bahasa buatan berikut!<br><code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>pohon → pohon-pi</code> = banyak pohon<br><code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>bunga → bunga-pi</code> = banyak bunga<br><code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>daun → daun-pi</code> = banyak daun<br>Berdasarkan pola pembentukan bentuk jamak di atas, terjemahan untuk \"banyak bintang\" jika kata bintang adalah <em>bintang</em> adalah...",
+        options: {
+          A: "pi-bintang",
+          B: "bi-bintang",
+          C: "bintang-pi",
+          D: "bintang-an",
+          E: "sa-bintang"
+        },
+        answer: "C"
+      },
+      {
+        id: 70,
+        section: "J",
+        topic: "Bahasa Artifisial",
+        text: "Perhatikan data bahasa artifisial berikut!<br><code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>tu veno</code> = kamu datang → <code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>ka-tu veno?</code> = apakah kamu datang?<br><code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>la maro</code> = dia pergi → <code class='bg-slate-100 px-2 py-0.5 rounded text-sm'>ka-la maro?</code> = apakah dia pergi?<br>Berdasarkan pola bahasa buatan di atas, jika \"mereka hadir\" adalah <em>mi sora</em>, maka terjemahan untuk \"apakah mereka hadir?\" adalah...",
+        options: {
+          A: "mi sora-ka?",
+          B: "mi ka-sora?",
+          C: "sora-mi ka?",
+          D: "ka-sora mi?",
+          E: "ka-mi sora?"
+        },
+        answer: "E"
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 3. BANK DATA SOAL TAHAP 2 (10 SOAL PBM3: IDE POKOK)
+     * =========================================================================
+     */
+    const STAGE2_PASSAGES = {
+      1: {
+        title: "Teks 1 — Ekosistem Hutan Mangrove Pesisir",
+        html: `
+          <p class="indent-6">
+            <span class="font-bold text-blue-700">(1)</span> Ekosistem hutan mangrove di wilayah pesisir Indonesia memiliki peran ekologis yang sangat vital dalam menjaga keseimbangan lingkungan pantai.
+            <span class="font-bold text-blue-700">(2)</span> Sistem perakaran pohon bakau yang rapat dan kukuh mampu meredam energi gelombang laut sehingga mencegah terjadinya abrasi daratan.
+            <span class="font-bold text-blue-700">(3)</span> Selain itu, kawasan hutan bakau berfungsi sebagai habitat pemijahan serta tempat berlindung bagi beragam spesies ikan, udang, dan kepiting.
+            <span class="font-bold text-blue-700">(4)</span> Kemampuan vegetasi pesisir ini dalam menyerap emisi karbon biru bahkan jauh lebih tinggi dibandingkan dengan hutan hujan tropis di daratan.
+          </p>
+          <p class="indent-6">
+            <span class="font-bold text-blue-700">(5)</span> Alih fungsi lahan pesisir menjadi kawasan tambak intensif dan permukiman telah menyusutkan luas hutan mangrove secara drastis dalam dua dekade terakhir.
+            <span class="font-bold text-blue-700">(6)</span> Penebangan liar untuk kebutuhan kayu bakar serta pencemaran limbah industri turut memperparah kerusakan vegetasi pantai tersebut.
+            <span class="font-bold text-blue-700">(7)</span> Akibatnya, sejumlah desa pesisir di pantai utara Pulau Jawa kini semakin rentan terendam banjir rob saat air laut pasang.
+            <span class="font-bold text-blue-700">(8)</span> Oleh karena itu, rehabilitasi hutan mangrove melalui kolaborasi pemerintah dan masyarakat pesisir merupakan langkah mendesak untuk mencegah bencana ekologis yang lebih luas.
+          </p>
+        `
+      },
+      2: {
+        title: "Teks 2 — Regenerasi Petani & Agroteknologi Digital",
+        html: `
+          <p class="indent-6">
+            <span class="font-bold text-blue-700">(1)</span> Data sensus pertanian menunjukkan bahwa mayoritas petani di Indonesia saat ini berusia di atas lima puluh tahun.
+            <span class="font-bold text-blue-700">(2)</span> Rendahnya minat generasi muda untuk terjun ke sektor agraris dipicu oleh anggapan bahwa profesi petani kurang menjanjikan secara ekonomi.
+            <span class="font-bold text-blue-700">(3)</span> Di sisi lain, keterbatasan akses terhadap permodalan dan lahan garapan semakin menyulitkan calon petani pemula untuk memulai usaha tani.
+            <span class="font-bold text-blue-700">(4)</span> Kondisi tersebut menandakan bahwa sektor pertanian nasional tengah menghadapi krisis regenerasi petani yang mengancam ketahanan pangan jangka panjang.
+          </p>
+          <p class="indent-6">
+            <span class="font-bold text-blue-700">(5)</span> Modernisasi ekosistem pertanian berbasis teknologi digital menjadi strategi efektif untuk menarik minat generasi muda kembali ke sektor agraris.
+            <span class="font-bold text-blue-700">(6)</span> Penerapan pertanian presisi menggunakan sensor kelembapan tanah dan nirawak pemantau tanaman terbukti mampu meningkatkan efisiensi biaya produksi.
+            <span class="font-bold text-blue-700">(7)</span> Selain itu, pemanfaatan platform pemasaran digital memungkinkan petani muda menjual hasil panen secara langsung kepada konsumen tanpa rantai distribusi yang panjang.
+            <span class="font-bold text-blue-700">(8)</span> Dukungan inkubasi bisnis agroteknologi dari pemerintah dan perguruan tinggi juga mempercepat lahirnya wirausahawan muda di bidang pertanian modern.
+          </p>
+        `
+      },
+      3: {
+        title: "Teks 3 — Inklusi Keuangan Digital & Keamanan Siber",
+        html: `
+          <p class="indent-6">
+            <span class="font-bold text-blue-700">(1)</span> Peningkatan inklusi layanan keuangan digital di Indonesia belum diimbangi dengan tingkat literasi keamanan siber masyarakat yang memadai.
+            <span class="font-bold text-blue-700">(2)</span> Kemudahan transaksi melalui dompet digital dan perbankan daring telah mendorong jutaan warga beralih ke sistem pembayaran nontunai dalam waktu singkat.
+            <span class="font-bold text-blue-700">(3)</span> Sayangnya, sebagian besar pengguna baru tersebut belum memahami cara melindungi data pribadi dan kode autentikasi sekali pakai saat bertransaksi.
+            <span class="font-bold text-blue-700">(4)</span> Akibatnya, kasus penipuan daring bermodus rekayasa sosial terus meningkat dan merugikan masyarakat secara finansial.
+            <span class="font-bold text-blue-700">(5)</span> Ketimpangan antara pesatnya adopsi teknologi finansial dan rendahnya kewaspadaan digital ini menjadi celah kerentanan yang serius bagi konsumen.
+          </p>
+          <p class="indent-6">
+            <span class="font-bold text-blue-700">(6)</span> Edukasi keamanan digital secara masif dan penguatan sistem proteksi berlapis menjadi langkah kunci untuk menekan kejahatan keuangan siber.
+            <span class="font-bold text-blue-700">(7)</span> Penyedia layanan keuangan wajib memperketat verifikasi biometrik serta menerapkan sistem deteksi anomali transaksi secara waktu nyata.
+            <span class="font-bold text-blue-700">(8)</span> Pada saat yang sama, kampanye literasi digital yang mudah dipahami perlu menjangkau kelompok masyarakat rentan, seperti warga lanjut usia dan pelaku usaha mikro.
+            <span class="font-bold text-blue-700">(9)</span> Sinergi antara ketangguhan infrastruktur keamanan perbankan dan kesadaran pengguna diharapkan mampu menciptakan ekosistem ekonomi digital yang aman.
+          </p>
+        `
+      }
+    };
+
+    const STAGE2_QUESTIONS = [
+      {
+        id: 1,
+        passageId: 1,
+        topic: "PBM: Ide Pokok Paragraf (Teks 1)",
+        type: "single",
+        timeLimit: 90,
+        text: "Ide pokok paragraf pertama pada Teks 1 adalah...",
+        options: {
+          A: "kemampuan vegetasi mangrove dalam menyerap emisi karbon biru",
+          B: "fungsi sistem perakaran pohon bakau sebagai habitat pemijahan ikan",
+          C: "peran ekologis hutan mangrove pesisir dalam menjaga keseimbangan lingkungan pantai",
+          D: "perbandingan daya serap karbon antara hutan bakau dan hutan hujan tropis",
+          E: "urgensi rehabilitasi kawasan pesisir untuk mencegah terjadinya abrasi daratan"
+        },
+        answer: "C"
+      },
+      {
+        id: 2,
+        passageId: 1,
+        topic: "PBM: Ide Pokok Paragraf (Teks 1)",
+        type: "single",
+        timeLimit: 90,
+        text: "Gagasan utama yang dikembangkan pada paragraf kedua Teks 1 adalah...",
+        options: {
+          A: "dampak penyusutan luas hutan bakau terhadap banjir rob di pantai utara Jawa",
+          B: "alih fungsi lahan pesisir menjadi kawasan tambak intensif dan permukiman",
+          C: "ancaman pencemaran limbah industri terhadap kelestarian vegetasi pantai",
+          D: "faktor-faktor penyebab kerusakan ekosistem mangrove dalam dua dekade terakhir",
+          E: "urgensi rehabilitasi hutan mangrove secara kolaboratif untuk mencegah bencana ekologis"
+        },
+        answer: "E"
+      },
+      {
+        id: 3,
+        passageId: 1,
+        topic: "PBM: Evaluasi Struktur Ide Pokok (Teks 1)",
+        type: "true_false_table",
+        timeLimit: 90,
+        text: "Pilihlah <strong>Benar</strong> atau <strong>Salah</strong> untuk setiap pernyataan berikut terkait struktur ide pokok dan gagasan penjelas pada Teks 1!",
+        statements: [
+          "Paragraf pertama Teks 1 tergolong ke dalam jenis paragraf deduktif karena ide pokoknya terletak pada kalimat (1) dan dijelaskan oleh kalimat (2) sampai dengan (4).",
+          "Kalimat (7) merupakan ide pokok paragraf kedua karena memaparkan akibat langsung dari kerusakan hutan mangrove di pantai utara Pulau Jawa.",
+          "Gagasan pada kalimat (2), (3), dan (4) memiliki kedudukan yang setara sebagai rincian penjelasan mengenai fungsi ekologis hutan mangrove."
+        ],
+        answer: ["Benar", "Salah", "Benar"]
+      },
+      {
+        id: 4,
+        passageId: 1,
+        topic: "PBM: Identifikasi Kalimat Utama (Teks 1)",
+        type: "short_input",
+        isInput: true,
+        timeLimit: 90,
+        text: "Berdasarkan Teks 1 paragraf kedua, kalimat utama yang memuat ide pokok paragraf tersebut ditunjukkan oleh kalimat nomor ....<br><span class='text-xs font-normal text-slate-500'>(Tuliskan jawaban hanya dalam bentuk angka bilangan bulat positif!)</span>",
+        answer: "8"
+      },
+      {
+        id: 5,
+        passageId: 2,
+        topic: "PBM: Ide Pokok Keseluruhan Teks (Teks 2)",
+        type: "single",
+        timeLimit: 150,
+        text: "Ide pokok yang paling tepat untuk merangkum keseluruhan isi Teks 2 adalah...",
+        options: {
+          A: "kendala permodalan dan keterbatasan lahan garapan bagi calon petani pemula di Indonesia",
+          B: "krisis regenerasi petani di Indonesia dan strategi modernisasi pertanian berbasis digital untuk mengatasinya",
+          C: "pemanfaatan nirawak pemantau tanaman dan sensor kelembapan dalam pertanian presisi",
+          D: "peran perguruan tinggi dalam menyelenggarakan inkubasi bisnis agroteknologi bagi generasi muda",
+          E: "pemangkasan rantai distribusi hasil panen melalui pemanfaatan platform pemasaran digital"
+        },
+        answer: "B"
+      },
+      {
+        id: 6,
+        passageId: 2,
+        topic: "PBM: Analisis Gagasan Penjelas (Teks 2)",
+        type: "multiple",
+        timeLimit: 90,
+        text: "Pilihlah seluruh pernyataan berikut yang berfungsi sebagai gagasan penjelas untuk mendukung ide pokok paragraf kedua pada Teks 2! <span class='text-xs font-semibold text-blue-700'>(Jawaban benar dapat lebih dari satu)</span>",
+        options: {
+          A: "Peningkatan efisiensi biaya produksi melalui penerapan pertanian presisi berbasis sensor dan nirawak.",
+          B: "Dominasi kelompok usia di atas lima puluh tahun dalam struktur demografi petani nasional.",
+          C: "Pemangkasan rantai distribusi hasil panen melalui pemanfaatan platform pemasaran digital secara langsung.",
+          D: "Keterbatasan akses permodalan usaha yang menghambat minat calon petani pemula.",
+          E: "Akselerasi lahirnya wirausahawan agroteknologi muda melalui dukungan inkubasi bisnis pemerintah dan perguruan tinggi."
+        },
+        answer: ["A", "C", "E"]
+      },
+      {
+        id: 7,
+        passageId: 2,
+        topic: "PBM: Identifikasi Kalimat Utama (Teks 2)",
+        type: "short_input",
+        isInput: true,
+        timeLimit: 120,
+        text: "Pada Teks 2 paragraf pertama, kalimat utama yang merangkum keseluruhan gagasan pada paragraf tersebut terletak pada kalimat nomor ....<br><span class='text-xs font-normal text-slate-500'>(Tuliskan jawaban hanya dalam bentuk angka bilangan bulat positif!)</span>",
+        answer: "4"
+      },
+      {
+        id: 8,
+        passageId: 3,
+        topic: "PBM: Ide Pokok Paragraf (Teks 3)",
+        type: "single",
+        timeLimit: 90,
+        text: "Ide pokok yang terkandung pada paragraf pertama Teks 3 adalah...",
+        options: {
+          A: "pertumbuhan jumlah pengguna dompet digital dan perbankan daring di Indonesia",
+          B: "kerugian finansial masyarakat akibat maraknya kasus penipuan daring bermodus rekayasa sosial",
+          C: "ketidakpahaman pengguna baru dalam menjaga kerahasiaan kode autentikasi transaksi",
+          D: "ketimpangan antara pesatnya adopsi layanan keuangan digital dan rendahnya literasi keamanan siber masyarakat",
+          E: "kewajiban penyedia layanan keuangan dalam memperketat sistem verifikasi biometrik pengguna"
+        },
+        answer: "D"
+      },
+      {
+        id: 9,
+        passageId: 3,
+        topic: "PBM: Evaluasi Hubungan Ide Pokok (Teks 3)",
+        type: "true_false_table",
+        timeLimit: 150,
+        text: "Pilihlah <strong>Benar</strong> atau <strong>Salah</strong> untuk setiap pernyataan berikut yang menganalisis hubungan ide pokok pada Teks 3!",
+        statements: [
+          "Paragraf pertama Teks 3 memiliki pola pengembangan campuran karena gagasan utama yang disampaikan pada kalimat (1) ditegaskan kembali pada kalimat (5).",
+          "Kalimat (7) dan kalimat (8) merupakan gagasan penjelas yang menjabarkan dua aspek utama pada ide pokok kalimat (6), yakni penguatan sistem proteksi dan edukasi keamanan digital.",
+          "Ide pokok paragraf kedua berfokus pada dampak kerugian ekonomi yang dialami pelaku usaha mikro akibat penipuan daring."
+        ],
+        answer: ["Benar", "Benar", "Salah"]
+      },
+      {
+        id: 10,
+        passageId: 3,
+        topic: "PBM: Identifikasi Kalimat Utama (Teks 3)",
+        type: "short_input",
+        isInput: true,
+        timeLimit: 120,
+        text: "Pada Teks 3 paragraf kedua, kalimat utama yang memuat gagasan pokok paragraf tersebut ditunjukkan oleh kalimat nomor ....<br><span class='text-xs font-normal text-slate-500'>(Tuliskan jawaban hanya dalam bentuk angka bilangan bulat positif!)</span>",
+        answer: "6"
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 4. STATE MANAJEMEN & SISTEM AUTOSAVE GANDA (INDEXEDDB + LOCALSTORAGE)
+     * =========================================================================
+     */
+    const STORAGE_KEY = "BA_SNBT2027_PBM3_STATE_V1";
+    const IDB_NAME = "BrainAcademyCBT_DB";
+    const IDB_STORE = "examSessions";
+    const IDB_RECORD_ID = "active_session_pbm3";
+
+    let appState = {
+      status: "WELCOME", // "WELCOME" | "IN_PROGRESS" | "COMPLETED"
+      studentName: "",
+      studentClass: "",
+      currentStage: 1, // 1 | 2
+      t1SectionIndex: 0, // 0..9 (Bagian A..J)
+      t1FallbackStep: 0, // indeks dalam fallbackOrder bagian aktif
+      t1CurrentQId: 4,
+      t2CurrentIndex: 0, // 0..9
+      t2RemainingMap: {}, // { "1": 90, ..., "10": 120 }
+      remainingSeconds: 30,
+      totalElapsedSeconds: 0,
+      tabSwitchCount: 0,
+      shuffledOptions: {}, // { "S1_4": ["C","A","E","B","D"], "S2_1": [...] }
+      t1History: [], // [{ qId, section, topic, selectedOrigKey, isCorrect, isTimeout }]
+      t2History: {}, // { "1": { qId, topic, userAnswer, isCorrect, isTimeout }, ... }
+      allAnsweredReadyToFinish: false,
+      syncedToSheet: false,
+      reflectionSubmitted: false,
+      reflectionSyncedToSheet: false,
+      reflectionQ1: "",
+      reflectionQ2: "",
+      updatedAt: Date.now()
+    };
+
+    let timerInterval = null;
+    let autosaveInterval = null;
+    let isQuestionLocked = false;
+    let lastTabSwitchTimestamp = 0;
+
+    /**
+     * =========================================================================
+     * 5. UTILITAS WAKTU, DURASI SOAL, & DUAL AUTOSAVE (INDEXEDDB + LOCALSTORAGE)
+     * =========================================================================
+     */
+    function formatTimeMMSS(totalSeconds) {
+      const safeSec = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+      const mins = Math.floor(safeSec / 60);
+      const secs = safeSec % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function getInitials(name) {
+      const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return "BA";
+      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function getQuestionDurationSeconds(stage, identifier) {
+      if (stage === 1) {
+        const code = String(identifier).toUpperCase();
+        if (["A", "B", "C"].includes(code)) return 30;
+        if (["D", "E", "F"].includes(code)) return 50;
+        if (["G", "H"].includes(code)) return 60;
+        if (["I", "J"].includes(code)) return 75;
+        return 30;
+      } else {
+        const qNum = Number(identifier);
+        if ([1, 2, 3, 4].includes(qNum)) return 90;
+        if (qNum === 5) return 150;
+        if ([6, 8].includes(qNum)) return 90;
+        if ([7, 10].includes(qNum)) return 120;
+        if (qNum === 9) return 150;
+        return 90;
+      }
+    }
+
+    function openCBTDatabase() {
+      return new Promise((resolve) => {
+        try {
+          if (!window.indexedDB) {
+            resolve(null);
+            return;
+          }
+          const req = window.indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE, { keyPath: "id" });
+            }
+          };
+          req.onsuccess = (e) => resolve(e.target.result);
+          req.onerror = () => resolve(null);
+        } catch (err) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function saveToIndexedDB(stateSnapshot) {
+      try {
+        const db = await openCBTDatabase();
+        if (!db) return;
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        const store = tx.objectStore(IDB_STORE);
+        store.put({ id: IDB_RECORD_ID, payload: stateSnapshot });
+      } catch (err) {
+        // Fallback senyap ke localStorage
+      }
+    }
+
+    function loadFromIndexedDB() {
+      return new Promise(async (resolve) => {
+        try {
+          const db = await openCBTDatabase();
+          if (!db) {
+            resolve(null);
+            return;
+          }
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const store = tx.objectStore(IDB_STORE);
+          const req = store.get(IDB_RECORD_ID);
+          req.onsuccess = (e) => {
+            resolve(e.target.result ? e.target.result.payload : null);
+          };
+          req.onerror = () => resolve(null);
+        } catch (err) {
+          resolve(null);
+        }
+      });
+    }
+
+    function persistDualState() {
+      appState.updatedAt = Date.now();
+      const serialized = JSON.stringify(appState);
+      try {
+        localStorage.setItem(STORAGE_KEY, serialized);
+      } catch (err) {
+        // Abaikan jika quota penuh
+      }
+      saveToIndexedDB(JSON.parse(serialized));
+    }
+
+    async function loadDualState() {
+      let lsState = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) lsState = JSON.parse(raw);
+      } catch (err) {
+        lsState = null;
+      }
+
+      const idbState = await loadFromIndexedDB();
+
+      let chosen = null;
+      if (lsState && idbState) {
+        chosen = (idbState.updatedAt || 0) > (lsState.updatedAt || 0) ? idbState : lsState;
+      } else {
+        chosen = idbState || lsState;
+      }
+
+      if (chosen && typeof chosen === "object") {
+        appState = Object.assign({}, appState, chosen);
+        if (!appState.t2RemainingMap) appState.t2RemainingMap = {};
+        if (!appState.shuffledOptions) appState.shuffledOptions = {};
+        if (!Array.isArray(appState.t1History)) appState.t1History = [];
+        if (!appState.t2History || typeof appState.t2History !== "object") appState.t2History = {};
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 6. FULL SCREEN API & PENDETEKSI KELUAR TAB HENING (SILENT TRACKER)
+     * =========================================================================
+     */
+    function isCurrentlyFullscreen() {
+      return Boolean(
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.mozFullScreenElement ||
+        document.msFullscreenElement
+      );
+    }
+
+    function requestAppFullscreen() {
+      try {
+        if (isCurrentlyFullscreen()) return;
+        const docEl = document.documentElement;
+        if (docEl.requestFullscreen) {
+          docEl.requestFullscreen().catch(() => {});
+        } else if (docEl.webkitRequestFullscreen) {
+          docEl.webkitRequestFullscreen();
+        } else if (docEl.mozRequestFullScreen) {
+          docEl.mozRequestFullScreen();
+        } else if (docEl.msRequestFullscreen) {
+          docEl.msRequestFullscreen();
+        }
+      } catch (err) {
+        // Kompatibel lintas peramban tanpa memunculkan popup error
+      }
+    }
+
+    function updateFullscreenButtonVisibility() {
+      const btn = document.getElementById("btn-restore-fullscreen");
+      if (!btn) return;
+      if (appState.status === "IN_PROGRESS" && !isCurrentlyFullscreen()) {
+        btn.classList.remove("hidden");
+        btn.classList.add("inline-flex");
+      } else {
+        btn.classList.add("hidden");
+        btn.classList.remove("inline-flex");
+      }
+    }
+
+    function recordSilentTabSwitch() {
+      if (appState.status !== "IN_PROGRESS") return;
+      const now = Date.now();
+      // Filter anti-bounce (debounce 700ms) agar 1 perpindahan tidak terhitung ganda
+      if (now - lastTabSwitchTimestamp < 700) return;
+      lastTabSwitchTimestamp = now;
+
+      appState.tabSwitchCount = (appState.tabSwitchCount || 0) + 1;
+      persistDualState();
+    }
+
+    function setupTabVisibilityTracker() {
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          recordSilentTabSwitch();
+        }
+      });
+
+      window.addEventListener("blur", () => {
+        recordSilentTabSwitch();
+      });
+
+      ["fullscreenchange", "webkitfullscreenchange", "mozfullscreenchange", "MSFullscreenChange"].forEach((evtName) => {
+        document.addEventListener(evtName, updateFullscreenButtonVisibility);
+      });
+
+      window.addEventListener("beforeunload", () => {
+        if (appState.status === "IN_PROGRESS" || appState.status === "COMPLETED") {
+          persistDualState();
+        }
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 7. TIMER DINAMIS PER SOAL & KONTROL TAMPILAN ANTARMUKA
+     * =========================================================================
+     */
+    function stopQuestionTimers() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      if (autosaveInterval) {
+        clearInterval(autosaveInterval);
+        autosaveInterval = null;
+      }
+    }
+
+    function updateTimerUI() {
+      const badge = document.getElementById("timer-badge");
+      const display = document.getElementById("timer-display");
+      if (!badge || !display) return;
+
+      const sec = Math.max(0, Math.floor(appState.remainingSeconds || 0));
+      display.textContent = formatTimeMMSS(sec);
+
+      badge.classList.remove(
+        "bg-blue-600", "text-white",
+        "bg-amber-400", "text-slate-950",
+        "bg-rose-600", "animate-pulse"
+      );
+
+      if (sec <= 15) {
+        badge.classList.add("bg-rose-600", "text-white", "animate-pulse");
+      } else if (sec <= 30) {
+        badge.classList.add("bg-amber-400", "text-slate-950");
+      } else {
+        badge.classList.add("bg-blue-600", "text-white");
+      }
+    }
+
+    function startQuestionTimers() {
+      stopQuestionTimers();
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        if (appState.status !== "IN_PROGRESS" || appState.allAnsweredReadyToFinish) return;
+
+        appState.totalElapsedSeconds = (appState.totalElapsedSeconds || 0) + 1;
+
+        // Jika di Tahap 2 sedang meninjau soal yang sudah dijawab, jangan jalankan countdown soal tersebut
+        if (appState.currentStage === 2) {
+          const activeQ = STAGE2_QUESTIONS[appState.t2CurrentIndex];
+          if (activeQ && appState.t2History[String(activeQ.id)]) {
+            return;
+          }
+        }
+
+        if (!isQuestionLocked) {
+          appState.remainingSeconds = Math.max(0, appState.remainingSeconds - 1);
+          if (appState.currentStage === 2) {
+            const activeQ = STAGE2_QUESTIONS[appState.t2CurrentIndex];
+            if (activeQ) {
+              if (!appState.t2RemainingMap) appState.t2RemainingMap = {};
+              appState.t2RemainingMap[String(activeQ.id)] = appState.remainingSeconds;
+            }
+          }
+          updateTimerUI();
+
+          if (appState.remainingSeconds <= 0) {
+            handleQuestionTimeout();
+          }
+        }
+      }, 1000);
+
+      // Autosave setiap 5 detik saat timer berjalan
+      autosaveInterval = setInterval(() => {
+        if (appState.status === "IN_PROGRESS") {
+          persistDualState();
+        }
+      }, 5000);
+    }
+
+    function showOnlyView(viewId) {
+      ["view-deadline", "view-welcome", "view-exam", "view-closing"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("hidden");
+      });
+      const target = document.getElementById(viewId);
+      if (target) target.classList.remove("hidden");
+
+      const timerBadge = document.getElementById("timer-badge");
+      if (viewId !== "view-exam" && timerBadge) {
+        timerBadge.classList.add("hidden");
+        timerBadge.classList.remove("flex");
+      }
+      updateFullscreenButtonVisibility();
+    }
+
+    /**
+     * =========================================================================
+     * 8. HALAMAN AWAL (WELCOMING PAGE) & DIRECT RESUME
+     * =========================================================================
+     */
+    function setupIdentityForm() {
+      const form = document.getElementById("identity-form");
+      const nameInput = document.getElementById("input-student-name");
+      const classSelect = document.getElementById("select-student-class");
+      const startBtn = document.getElementById("btn-start-exam");
+      const errName = document.getElementById("error-student-name");
+      const errClass = document.getElementById("error-student-class");
+
+      if (!form || !nameInput || !classSelect || !startBtn) return;
+
+      const validateInputs = () => {
+        const isNameValid = nameInput.value.trim().length >= 2;
+        const isClassValid = classSelect.value.trim() !== "";
+        startBtn.disabled = !(isNameValid && isClassValid);
+      };
+
+      nameInput.addEventListener("input", () => {
+        errName.classList.add("hidden");
+        validateInputs();
+      });
+
+      classSelect.addEventListener("change", () => {
+        errClass.classList.add("hidden");
+        validateInputs();
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameVal = nameInput.value.trim();
+        const classVal = classSelect.value.trim();
+
+        let hasErr = false;
+        if (nameVal.length < 2) {
+          errName.classList.remove("hidden");
+          hasErr = true;
+        }
+        if (!classVal) {
+          errClass.classList.remove("hidden");
+          hasErr = true;
+        }
+        if (hasErr) return;
+
+        requestAppFullscreen();
+
+        // Inisialisasi State Sesi Baru
+        const firstSec = STAGE1_SECTIONS[0];
+        appState.status = "IN_PROGRESS";
+        appState.studentName = nameVal;
+        appState.studentClass = classVal;
+        appState.currentStage = 1;
+        appState.t1SectionIndex = 0;
+        appState.t1FallbackStep = 0;
+        appState.t1CurrentQId = firstSec.anchorId; // Nomor 4
+        appState.t2CurrentIndex = 0;
+        appState.t2RemainingMap = {};
+        STAGE2_QUESTIONS.forEach((item) => {
+          appState.t2RemainingMap[String(item.id)] = getQuestionDurationSeconds(2, item.id);
+        });
+        appState.remainingSeconds = getQuestionDurationSeconds(1, firstSec.code);
+        appState.totalElapsedSeconds = 0;
+        appState.tabSwitchCount = 0;
+        appState.t1History = [];
+        appState.t2History = {};
+        appState.allAnsweredReadyToFinish = false;
+
+        persistDualState();
+        resumeActiveExamSession();
+      });
+    }
+
+    function resumeActiveExamSession() {
+      showOnlyView("view-exam");
+      document.getElementById("exam-student-display").textContent = appState.studentName;
+      document.getElementById("exam-class-display").textContent = `Kelas ${appState.studentClass}`;
+      document.getElementById("exam-avatar-initials").textContent = getInitials(appState.studentName);
+
+      renderCurrentQuestion();
+      startQuestionTimers();
+    }
+
+    /**
+     * =========================================================================
+     * 9. PENGACAKAN OPSI FISHER-YATES & RENDERER BUTIR SOAL
+     * =========================================================================
+     */
+    function getShuffledOptionKeys(cacheKey, optionsObj) {
+      const originalKeys = Object.keys(optionsObj);
+      const cached = appState.shuffledOptions[cacheKey];
+      if (
+        Array.isArray(cached) &&
+        cached.length === originalKeys.length &&
+        originalKeys.every((k) => cached.includes(k))
+      ) {
+        return cached;
+      }
+
+      const arr = [...originalKeys];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+
+      appState.shuffledOptions[cacheKey] = arr;
+      persistDualState();
+      return arr;
+    }
+
+    function renderSingleChoiceOptions(cacheKey, optionsObj, onSelectCallback) {
+      const container = document.getElementById("answer-area");
+      container.innerHTML = "";
+
+      const shuffledKeys = getShuffledOptionKeys(cacheKey, optionsObj);
+      const displayLetters = ["A", "B", "C", "D", "E"];
+
+      shuffledKeys.forEach((origKey, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "group w-full text-left p-3.5 sm:p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/40 transition-all duration-150 flex items-start gap-3.5 cursor-pointer focus:outline-none";
+
+        btn.innerHTML = `
+          <span class="option-letter w-8 h-8 rounded-lg bg-slate-100 text-slate-700 group-hover:bg-blue-600 group-hover:text-white font-bold text-sm flex items-center justify-center shrink-0 transition-colors">
+            ${displayLetters[idx]}
+          </span>
+          <span class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed pt-0.5">
+            ${optionsObj[origKey]}
+          </span>
+        `;
+
+        btn.addEventListener("click", () => {
+          if (isQuestionLocked) return;
+          isQuestionLocked = true;
+          requestAppFullscreen();
+
+          container.querySelectorAll("button").forEach((b) => {
+            b.disabled = true;
+            b.classList.remove("cursor-pointer");
+            b.classList.add("cursor-default");
+          });
+
+          onSelectCallback(origKey, btn);
+        });
+
+        container.appendChild(btn);
+      });
+    }
+
+    function renderMultipleChoiceOptions(cacheKey, optionsObj, questionObj) {
+      const container = document.getElementById("answer-area");
+      container.innerHTML = "";
+
+      const submitWrap = document.getElementById("submit-complex-wrapper");
+      const submitBtn = document.getElementById("btn-submit-complex");
+      submitWrap.classList.remove("hidden");
+      submitBtn.disabled = true;
+
+      const shuffledKeys = getShuffledOptionKeys(cacheKey, optionsObj);
+      const displayLetters = ["A", "B", "C", "D", "E"];
+      const selectedSet = new Set();
+
+      shuffledKeys.forEach((origKey, idx) => {
+        const label = document.createElement("label");
+        label.className = "w-full text-left p-3.5 sm:p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/30 transition-all flex items-start gap-3.5 cursor-pointer select-none";
+        label.dataset.origKey = origKey;
+
+        label.innerHTML = `
+          <input type="checkbox" value="${origKey}" class="mt-1 w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-600 cursor-pointer shrink-0">
+          <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+            ${displayLetters[idx]}
+          </span>
+          <span class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
+            ${optionsObj[origKey]}
+          </span>
+        `;
+
+        const checkbox = label.querySelector("input[type='checkbox']");
+        checkbox.addEventListener("change", () => {
+          if (isQuestionLocked) return;
+          if (checkbox.checked) {
+            selectedSet.add(origKey);
+            label.classList.add("border-blue-500", "bg-blue-50/50");
+          } else {
+            selectedSet.delete(origKey);
+            label.classList.remove("border-blue-500", "bg-blue-50/50");
+          }
+          submitBtn.disabled = selectedSet.size === 0;
+        });
+
+        container.appendChild(label);
+      });
+
+      submitBtn.onclick = () => {
+        if (isQuestionLocked || selectedSet.size === 0) return;
+        isQuestionLocked = true;
+        submitBtn.disabled = true;
+        requestAppFullscreen();
+
+        const chosenArr = Array.from(selectedSet).sort();
+        const correctArr = [...questionObj.answer].sort();
+        const isCorrect =
+          chosenArr.length === correctArr.length &&
+          chosenArr.every((val, i) => val === correctArr[i]);
+
+        container.querySelectorAll("label").forEach((lbl) => {
+          const inp = lbl.querySelector("input");
+          inp.disabled = true;
+          lbl.classList.remove("cursor-pointer", "border-blue-500", "bg-blue-50/50");
+          if (selectedSet.has(lbl.dataset.origKey)) {
+            if (isCorrect) {
+              lbl.classList.add("border-emerald-500", "bg-emerald-50");
+            } else {
+              lbl.classList.add("border-rose-500", "bg-rose-50");
+            }
+          }
+        });
+
+        recordStage2Result(questionObj, chosenArr.join(", "), isCorrect, false);
+      };
+    }
+
+    function renderCurrentQuestion() {
+      isQuestionLocked = false;
+      const submitWrap = document.getElementById("submit-complex-wrapper");
+      const finishWrap = document.getElementById("finish-exam-wrapper");
+      submitWrap.classList.add("hidden");
+      finishWrap.classList.add("hidden");
+
+      const questionCard = document.getElementById("question-card");
+      questionCard.classList.remove("question-fade-enter");
+      void questionCard.offsetWidth;
+      questionCard.classList.add("question-fade-enter");
+
+      const headerBadge = document.getElementById("header-subtest-badge");
+      const progressLabel = document.getElementById("exam-progress-label");
+      const s1ProgressWrap = document.getElementById("stage1-progress-wrapper");
+      const s2PaletteWrap = document.getElementById("stage2-palette-wrapper");
+      const workspace = document.getElementById("exam-workspace");
+      const passageCard = document.getElementById("passage-card");
+
+      if (appState.currentStage === 1) {
+        headerBadge.textContent = "Tahap 1: Konsep Bahasa Indonesia";
+        s1ProgressWrap.classList.remove("hidden");
+        s2PaletteWrap.classList.add("hidden");
+        passageCard.classList.add("hidden");
+
+        workspace.className = "grid grid-cols-1 gap-5";
+        questionCard.classList.remove("lg:col-span-6");
+
+        const secIdx = appState.t1SectionIndex;
+        const sec = STAGE1_SECTIONS[secIdx];
+        const q = STAGE1_QUESTIONS.find((item) => item.id === appState.t1CurrentQId) || STAGE1_QUESTIONS[0];
+
+        // Sembunyikan nomor butir soal pada Tahap 1, tampilkan progres bagian
+        const pct = Math.round(((secIdx + 1) / STAGE1_SECTIONS.length) * 100);
+        progressLabel.textContent = `Bagian ${secIdx + 1} dari ${STAGE1_SECTIONS.length}`;
+        document.getElementById("stage1-progress-bar").style.width = `${pct}%`;
+        document.getElementById("stage1-topic-hint").textContent = sec.title;
+        document.getElementById("stage1-percent-text").textContent = `Bagian ${sec.code} (${secIdx + 1}/${STAGE1_SECTIONS.length})`;
+
+        document.getElementById("question-badge-label").textContent = sec.title;
+        document.getElementById("question-type-hint").textContent = "Pilih 1 jawaban yang paling tepat";
+        document.getElementById("question-text").innerHTML = q.text;
+
+        const timerBadge = document.getElementById("timer-badge");
+        timerBadge.classList.remove("hidden");
+        timerBadge.classList.add("flex");
+        updateTimerUI();
+
+        renderSingleChoiceOptions(`S1_${q.id}`, q.options, (chosenOrigKey, btnEl) => {
+          handleStage1Answer(q, chosenOrigKey, btnEl, false);
+        });
+      } else {
+        // TAHAP 2: PEMAHAMAN BACAAN DAN MENULIS (IDE POKOK)
+        headerBadge.textContent = EXAM_CONFIG.SUBTEST_PBM_NAME;
+        s1ProgressWrap.classList.add("hidden");
+        s2PaletteWrap.classList.remove("hidden");
+        renderStage2Palette();
+
+        const qIndex = appState.t2CurrentIndex;
+        const q = STAGE2_QUESTIONS[qIndex];
+        const passage = STAGE2_PASSAGES[q.passageId];
+        const existingRecord = appState.t2History[String(q.id)];
+
+        progressLabel.textContent = `Soal ${q.id} dari ${STAGE2_QUESTIONS.length}`;
+
+        workspace.className = "grid grid-cols-1 lg:grid-cols-12 gap-5 items-start";
+        passageCard.classList.remove("hidden");
+        passageCard.classList.add("lg:col-span-6");
+        questionCard.classList.add("lg:col-span-6");
+
+        document.getElementById("passage-title").textContent = passage.title;
+        document.getElementById("passage-content").innerHTML = passage.html;
+
+        document.getElementById("question-badge-label").textContent = `Soal Nomor ${q.id} • ${q.topic}`;
+        document.getElementById("question-text").innerHTML = q.text;
+
+        const timerBadge = document.getElementById("timer-badge");
+
+        // Jika seluruh 10 soal Tahap 2 sudah dijawab
+        if (appState.allAnsweredReadyToFinish) {
+          document.getElementById("answer-area").innerHTML = "";
+          document.getElementById("question-type-hint").textContent = "Selesai";
+          finishWrap.classList.remove("hidden");
+          timerBadge.classList.add("hidden");
+          timerBadge.classList.remove("flex");
+          typesetMath();
+          return;
+        }
+
+        // Jika soal ini sudah dijawab sebelumnya (siswa mengklik ulang nomor ini di palet)
+        if (existingRecord) {
+          timerBadge.classList.add("hidden");
+          timerBadge.classList.remove("flex");
+          document.getElementById("question-type-hint").textContent = "Soal ini sudah terkunci — pilih nomor lain di palet atas";
+          renderReadOnlyAnsweredQuestion(q, existingRecord);
+          typesetMath();
+          return;
+        }
+
+        // Soal belum dijawab: tampilkan timer sesuai sisa waktu masing-masing nomor
+        if (!appState.t2RemainingMap) appState.t2RemainingMap = {};
+        if (typeof appState.t2RemainingMap[String(q.id)] !== "number") {
+          appState.t2RemainingMap[String(q.id)] = getQuestionDurationSeconds(2, q.id);
+        }
+        appState.remainingSeconds = appState.t2RemainingMap[String(q.id)];
+        timerBadge.classList.remove("hidden");
+        timerBadge.classList.add("flex");
+        updateTimerUI();
+
+        if (q.type === "single") {
+          document.getElementById("question-type-hint").textContent = "Klik 1 pilihan jawaban yang paling tepat";
+          renderSingleChoiceOptions(`S2_${q.id}`, q.options, (chosenOrigKey, btnEl) => {
+            handleStage2SingleAnswer(q, chosenOrigKey, btnEl, false);
+          });
+        } else if (q.type === "multiple") {
+          document.getElementById("question-type-hint").textContent = "Centang semua jawaban benar, lalu klik Kunci Jawaban";
+          renderMultipleChoiceOptions(`S2_${q.id}`, q.options, q);
+        } else if (q.type === "true_false_table") {
+          document.getElementById("question-type-hint").textContent = "Tentukan Benar/Salah setiap baris, lalu klik Kunci Jawaban";
+          renderTrueFalseTable(q);
+        } else if (q.type === "short_input") {
+          document.getElementById("question-type-hint").textContent = "Ketik angka jawaban, lalu klik Kunci Jawaban";
+          renderShortNumericInput(q);
+        }
+      }
+
+      typesetMath();
+    }
+
+    /**
+     * Render tampilan terkunci (read-only) jika siswa meninjau nomor soal Tahap 2 yang sudah dijawab
+     */
+    function renderReadOnlyAnsweredQuestion(questionObj, record) {
+      const container = document.getElementById("answer-area");
+      container.innerHTML = "";
+
+      const statusBanner = document.createElement("div");
+      statusBanner.className = record.isCorrect
+        ? "p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold text-sm"
+        : "p-4 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-semibold text-sm";
+
+      statusBanner.innerHTML = `
+        <p>${record.isCorrect ? "Jawabanmu pada soal ini: BENAR" : (record.isTimeout ? "Waktu habis pada soal ini (TIMEOUT)" : "Jawabanmu pada soal ini: SALAH")}</p>
+        <p class="text-xs font-normal mt-1 opacity-85">Silakan klik nomor soal lain yang masih berwarna putih pada palet navigasi di atas untuk melanjutkan latihan.</p>
+      `;
+      container.appendChild(statusBanner);
+    }
+
+    function typesetMath() {
+      if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
+        window.MathJax.typesetPromise().catch(() => {});
+      }
+    }
+
+    /**
+     * Render Tabel Benar / Salah (Soal No. 3 & No. 9 Tahap 2)
+     */
+    function renderTrueFalseTable(questionObj) {
+      const container = document.getElementById("answer-area");
+      container.innerHTML = "";
+
+      const submitWrap = document.getElementById("submit-complex-wrapper");
+      const submitBtn = document.getElementById("btn-submit-complex");
+      submitWrap.classList.remove("hidden");
+      submitBtn.disabled = true;
+
+      const userChoices = new Array(questionObj.statements.length).fill(null);
+
+      const tableWrap = document.createElement("div");
+      tableWrap.className = "overflow-x-auto rounded-xl border border-slate-200";
+      tableWrap.innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 border-b border-slate-200 text-xs sm:text-sm font-bold text-slate-700">
+              <th class="p-3 sm:p-4">Pernyataan Analisis</th>
+              <th class="p-3 sm:p-4 text-center w-20 sm:w-24">Benar</th>
+              <th class="p-3 sm:p-4 text-center w-20 sm:w-24">Salah</th>
+            </tr>
+          </thead>
+          <tbody id="tf-table-body" class="divide-y divide-slate-200 text-sm"></tbody>
+        </table>
+      `;
+      container.appendChild(tableWrap);
+
+      const tbody = tableWrap.querySelector("#tf-table-body");
+      questionObj.statements.forEach((stmt, idx) => {
+        const tr = document.createElement("tr");
+        tr.className = "bg-white transition-colors";
+        tr.innerHTML = `
+          <td class="p-3 sm:p-4 text-slate-800 leading-relaxed font-medium">
+            <span class="font-bold text-blue-700 mr-1">${idx + 1}.</span> ${stmt}
+          </td>
+          <td class="p-3 sm:p-4 text-center">
+            <input type="radio" name="tf_row_${idx}" value="Benar" class="w-5 h-5 text-blue-600 focus:ring-blue-600 cursor-pointer">
+          </td>
+          <td class="p-3 sm:p-4 text-center">
+            <input type="radio" name="tf_row_${idx}" value="Salah" class="w-5 h-5 text-blue-600 focus:ring-blue-600 cursor-pointer">
+          </td>
+        `;
+
+        tr.querySelectorAll("input[type='radio']").forEach((radio) => {
+          radio.addEventListener("change", () => {
+            if (isQuestionLocked) return;
+            userChoices[idx] = radio.value;
+            submitBtn.disabled = userChoices.some((v) => v === null);
+          });
+        });
+
+        tbody.appendChild(tr);
+      });
+
+      submitBtn.onclick = () => {
+        if (isQuestionLocked || userChoices.some((v) => v === null)) return;
+        isQuestionLocked = true;
+        submitBtn.disabled = true;
+        requestAppFullscreen();
+
+        const isCorrect = userChoices.every((val, idx) => val === questionObj.answer[idx]);
+
+        const rows = tbody.querySelectorAll("tr");
+        rows.forEach((row) => {
+          row.querySelectorAll("input").forEach((inp) => (inp.disabled = true));
+          row.classList.remove("bg-white");
+          if (isCorrect) {
+            row.classList.add("bg-emerald-50");
+          } else {
+            row.classList.add("bg-rose-50");
+          }
+        });
+
+        recordStage2Result(questionObj, userChoices.join(" | "), isCorrect, false);
+      };
+    }
+
+    /**
+     * Render Isian Singkat Angka Bulat Positif (Soal No. 4, 7, 10 Tahap 2)
+     */
+    function renderShortNumericInput(questionObj) {
+      const container = document.getElementById("answer-area");
+      container.innerHTML = "";
+
+      const submitWrap = document.getElementById("submit-complex-wrapper");
+      const submitBtn = document.getElementById("btn-submit-complex");
+      submitWrap.classList.remove("hidden");
+      submitBtn.disabled = true;
+
+      const box = document.createElement("div");
+      box.className = "p-4 sm:p-5 rounded-xl border-2 border-slate-200 bg-slate-50/70";
+      box.innerHTML = `
+        <label for="short-numeric-field" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+          Jawaban Angka (Nomor Kalimat):
+        </label>
+        <input type="text"
+               id="short-numeric-field"
+               inputmode="numeric"
+               pattern="[0-9]*"
+               autocomplete="off"
+               placeholder="Contoh: 5"
+               class="w-full sm:w-48 px-4 py-3 rounded-xl border-2 border-slate-300 bg-white font-mono text-lg font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition">
+      `;
+      container.appendChild(box);
+
+      const inputEl = box.querySelector("#short-numeric-field");
+      inputEl.addEventListener("input", () => {
+        if (isQuestionLocked) return;
+        inputEl.value = inputEl.value.replace(/[^0-9]/g, "");
+        submitBtn.disabled = inputEl.value.trim() === "";
+      });
+
+      inputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !submitBtn.disabled && !isQuestionLocked) {
+          e.preventDefault();
+          submitBtn.click();
+        }
+      });
+
+      submitBtn.onclick = () => {
+        const val = inputEl.value.trim();
+        if (isQuestionLocked || val === "") return;
+        isQuestionLocked = true;
+        submitBtn.disabled = true;
+        inputEl.disabled = true;
+        requestAppFullscreen();
+
+        const isCorrect = String(parseInt(val, 10)) === String(questionObj.answer);
+
+        box.classList.remove("border-slate-200", "bg-slate-50/70");
+        inputEl.classList.remove("border-slate-300", "bg-white");
+        if (isCorrect) {
+          box.classList.add("border-emerald-500", "bg-emerald-50");
+          inputEl.classList.add("border-emerald-500", "bg-emerald-100/70", "text-emerald-900");
+        } else {
+          box.classList.add("border-rose-500", "bg-rose-50");
+          inputEl.classList.add("border-rose-500", "bg-rose-100/70", "text-rose-900");
+        }
+
+        recordStage2Result(questionObj, val, isCorrect, false);
+      };
+    }
+
+    /**
+     * =========================================================================
+     * 10. LOGIKA ALUR ADAPTIF TERBALIK (TAHAP 1) & NAVIGASI BEBAS (TAHAP 2)
+     * =========================================================================
+     */
+    function applyButtonFeedbackStyle(btnEl, isCorrect) {
+      if (!btnEl) return;
+      btnEl.classList.remove("border-slate-200", "bg-white", "hover:border-blue-400", "hover:bg-blue-50/40");
+      const badge = btnEl.querySelector(".option-letter");
+      if (badge) {
+        badge.classList.remove("bg-slate-100", "text-slate-700", "group-hover:bg-blue-600", "group-hover:text-white");
+      }
+
+      if (isCorrect) {
+        btnEl.classList.add("border-emerald-500", "bg-emerald-50", "text-emerald-950");
+        if (badge) badge.classList.add("bg-emerald-600", "text-white");
+      } else {
+        btnEl.classList.add("border-rose-500", "bg-rose-50", "text-rose-950");
+        if (badge) badge.classList.add("bg-rose-600", "text-white");
+      }
+    }
+
+    function handleStage1Answer(questionObj, chosenOrigKey, btnEl, isTimeout) {
+      const isCorrect = !isTimeout && chosenOrigKey === questionObj.answer;
+      const currentSec = STAGE1_SECTIONS[appState.t1SectionIndex];
+
+      if (btnEl) {
+        applyButtonFeedbackStyle(btnEl, isCorrect);
+      }
+
+      appState.t1History.push({
+        qId: questionObj.id,
+        section: currentSec.code,
+        topic: questionObj.topic,
+        selectedOrigKey: isTimeout ? "TIMEOUT" : chosenOrigKey,
+        isCorrect: isCorrect,
+        isTimeout: isTimeout
+      });
+
+      if (isCorrect) {
+        advanceToNextStage1Section();
+      } else {
+        const nextFallbackStep = appState.t1FallbackStep + 1;
+        if (nextFallbackStep < currentSec.fallbackOrder.length) {
+          appState.t1FallbackStep = nextFallbackStep;
+          appState.t1CurrentQId = currentSec.fallbackOrder[nextFallbackStep];
+          appState.remainingSeconds = getQuestionDurationSeconds(1, currentSec.code);
+        } else {
+          advanceToNextStage1Section();
+        }
+      }
+
+      persistDualState();
+
+      setTimeout(() => {
+        renderCurrentQuestion();
+        updateTimerUI();
+      }, 620);
+    }
+
+    function advanceToNextStage1Section() {
+      const nextSecIdx = appState.t1SectionIndex + 1;
+      if (nextSecIdx < STAGE1_SECTIONS.length) {
+        const nextSec = STAGE1_SECTIONS[nextSecIdx];
+        appState.t1SectionIndex = nextSecIdx;
+        appState.t1FallbackStep = 0;
+        appState.t1CurrentQId = nextSec.anchorId;
+        appState.remainingSeconds = getQuestionDurationSeconds(1, nextSec.code);
+      } else {
+        // Selesai Bagian J (bagian terakhir Tahap 1) -> Otomatis langsung masuk Tahap 2 Nomor 1!
+        appState.currentStage = 2;
+        appState.t2CurrentIndex = 0;
+        if (!appState.t2RemainingMap) appState.t2RemainingMap = {};
+        STAGE2_QUESTIONS.forEach((item) => {
+          if (typeof appState.t2RemainingMap[String(item.id)] !== "number") {
+            appState.t2RemainingMap[String(item.id)] = getQuestionDurationSeconds(2, item.id);
+          }
+        });
+        appState.remainingSeconds = appState.t2RemainingMap[String(STAGE2_QUESTIONS[0].id)];
+      }
+    }
+
+    function handleStage2SingleAnswer(questionObj, chosenOrigKey, btnEl, isTimeout) {
+      const isCorrect = !isTimeout && chosenOrigKey === questionObj.answer;
+      if (btnEl) {
+        applyButtonFeedbackStyle(btnEl, isCorrect);
+      }
+      recordStage2Result(questionObj, isTimeout ? "TIMEOUT" : chosenOrigKey, isCorrect, isTimeout);
+    }
+
+    function findNextUnansweredStage2Index(fromIndex) {
+      const total = STAGE2_QUESTIONS.length;
+      for (let offset = 1; offset <= total; offset++) {
+        const candidateIdx = (fromIndex + offset) % total;
+        const candidateQ = STAGE2_QUESTIONS[candidateIdx];
+        if (!appState.t2History[String(candidateQ.id)]) {
+          return candidateIdx;
+        }
+      }
+      return -1;
+    }
+
+    function recordStage2Result(questionObj, userAnswer, isCorrect, isTimeout) {
+      appState.t2History[String(questionObj.id)] = {
+        qId: questionObj.id,
+        topic: questionObj.topic,
+        userAnswer: userAnswer,
+        isCorrect: isCorrect,
+        isTimeout: isTimeout
+      };
+
+      const nextUnansweredIdx = findNextUnansweredStage2Index(appState.t2CurrentIndex);
+      if (nextUnansweredIdx !== -1) {
+        appState.t2CurrentIndex = nextUnansweredIdx;
+        const nextQ = STAGE2_QUESTIONS[nextUnansweredIdx];
+        if (!appState.t2RemainingMap) appState.t2RemainingMap = {};
+        if (typeof appState.t2RemainingMap[String(nextQ.id)] !== "number") {
+          appState.t2RemainingMap[String(nextQ.id)] = getQuestionDurationSeconds(2, nextQ.id);
+        }
+        appState.remainingSeconds = appState.t2RemainingMap[String(nextQ.id)];
+      } else {
+        appState.allAnsweredReadyToFinish = true;
+      }
+
+      persistDualState();
+
+      setTimeout(() => {
+        renderCurrentQuestion();
+        updateTimerUI();
+      }, 650);
+    }
+
+    function handleQuestionTimeout() {
+      if (isQuestionLocked || appState.allAnsweredReadyToFinish) return;
+      isQuestionLocked = true;
+
+      if (appState.currentStage === 1) {
+        const q = STAGE1_QUESTIONS.find((item) => item.id === appState.t1CurrentQId);
+        handleStage1Answer(q, "TIMEOUT", null, true);
+      } else {
+        const q = STAGE2_QUESTIONS[appState.t2CurrentIndex];
+        recordStage2Result(q, "TIMEOUT", false, true);
+      }
+    }
+
+    function selectStage2Question(targetIndex) {
+      if (isQuestionLocked || appState.currentStage !== 2 || appState.allAnsweredReadyToFinish) return;
+      if (targetIndex < 0 || targetIndex >= STAGE2_QUESTIONS.length) return;
+      if (targetIndex === appState.t2CurrentIndex) return;
+
+      const currentQ = STAGE2_QUESTIONS[appState.t2CurrentIndex];
+      if (currentQ && !appState.t2History[String(currentQ.id)]) {
+        if (!appState.t2RemainingMap) appState.t2RemainingMap = {};
+        appState.t2RemainingMap[String(currentQ.id)] = appState.remainingSeconds;
+      }
+
+      appState.t2CurrentIndex = targetIndex;
+      const targetQ = STAGE2_QUESTIONS[targetIndex];
+      if (!appState.t2RemainingMap) appState.t2RemainingMap = {};
+      if (typeof appState.t2RemainingMap[String(targetQ.id)] !== "number") {
+        appState.t2RemainingMap[String(targetQ.id)] = getQuestionDurationSeconds(2, targetQ.id);
+      }
+      appState.remainingSeconds = appState.t2RemainingMap[String(targetQ.id)];
+
+      persistDualState();
+      renderCurrentQuestion();
+      updateTimerUI();
+    }
+
+    function renderStage2Palette() {
+      const grid = document.getElementById("stage2-palette-grid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      STAGE2_QUESTIONS.forEach((q, idx) => {
+        const record = appState.t2History[String(q.id)];
+        const isActive = !appState.allAnsweredReadyToFinish && idx === appState.t2CurrentIndex;
+
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.title = record
+          ? `Soal ${q.id} (Sudah dijawab)`
+          : `Klik untuk mengerjakan Soal ${q.id}`;
+
+        let baseClass = "h-9 sm:h-10 rounded-xl font-mono text-xs sm:text-sm font-bold flex items-center justify-center border transition-all cursor-pointer focus:outline-none ";
+
+        if (record) {
+          if (record.isCorrect) {
+            baseClass += "bg-emerald-500 hover:bg-emerald-600 text-white border-emerald-600 shadow-sm ";
+          } else {
+            baseClass += "bg-rose-500 hover:bg-rose-600 text-white border-rose-600 shadow-sm ";
+          }
+        } else {
+          baseClass += "bg-white hover:bg-blue-50 hover:border-blue-400 text-slate-700 border-slate-300 ";
+        }
+
+        if (isActive) {
+          baseClass += "ring-2 ring-blue-600 ring-offset-2 ";
+        }
+
+        cell.className = baseClass;
+        cell.textContent = q.id;
+        cell.addEventListener("click", () => selectStage2Question(idx));
+        grid.appendChild(cell);
+      });
+    }
+
+    document.getElementById("btn-finish-exam").addEventListener("click", () => {
+      stopQuestionTimers();
+      appState.status = "COMPLETED";
+      persistDualState();
+      renderClosingPage();
+    });
+
+    /**
+     * =========================================================================
+     * 11. HALAMAN PENUTUP (CLOSING), REFLEKSI GATE (> 3 KELUAR TAB), & SYNC SHEET
+     * =========================================================================
+     */
+    function computeAnalyticsSummary() {
+      const t1Shown = appState.t1History.length;
+      const t1Correct = appState.t1History.filter((item) => item.isCorrect).length;
+      const t1Wrong = t1Shown - t1Correct;
+      const t1Score = t1Shown > 0 ? Math.round((t1Correct / t1Shown) * 100) : 0;
+
+      const t2Entries = Object.values(appState.t2History);
+      const t2Total = STAGE2_QUESTIONS.length;
+      const t2Correct = t2Entries.filter((item) => item.isCorrect).length;
+      const t2Wrong = t2Total - t2Correct;
+      const t2Score = Math.round((t2Correct / t2Total) * 100);
+
+      const totalCorrect = t1Correct + t2Correct;
+      const totalWrong = t1Wrong + t2Wrong;
+      const durationStr = formatTimeMMSS(appState.totalElapsedSeconds || 0);
+      const tabSwitchStr = `${appState.tabSwitchCount || 0} kali`;
+
+      const subtopicCards = [];
+      const rawLinesS1 = [];
+      STAGE1_SECTIONS.forEach((sec) => {
+        const attempts = appState.t1History.filter((h) => h.section === sec.code);
+        if (attempts.length > 0) {
+          const correctCount = attempts.filter((a) => a.isCorrect).length;
+          const totalCount = attempts.length;
+          const isTuntas = correctCount === totalCount;
+          subtopicCards.push({
+            stage: "Tahap 1",
+            name: sec.title,
+            correct: correctCount,
+            total: totalCount,
+            isTuntas
+          });
+          rawLinesS1.push(`- ${sec.title}: (${correctCount}/${totalCount}) [${isTuntas ? "Tuntas" : "Perlu Penguatan"}]`);
+        }
+      });
+
+      const t2Groups = [
+        { name: "PBM Teks 1: Ide Pokok & Struktur Ekosistem Mangrove", ids: [1, 2, 3, 4] },
+        { name: "PBM Teks 2: Ide Pokok & Gagasan Penjelas Agroteknologi", ids: [5, 6, 7] },
+        { name: "PBM Teks 3: Evaluasi Ide Pokok Keamanan Siber", ids: [8, 9, 10] }
+      ];
+      const rawLinesS2 = [];
+      t2Groups.forEach((grp) => {
+        let correctCount = 0;
+        grp.ids.forEach((id) => {
+          if (appState.t2History[String(id)] && appState.t2History[String(id)].isCorrect) {
+            correctCount++;
+          }
+        });
+        const totalCount = grp.ids.length;
+        const isTuntas = correctCount === totalCount;
+        subtopicCards.push({
+          stage: "Tahap 2",
+          name: grp.name,
+          correct: correctCount,
+          total: totalCount,
+          isTuntas
+        });
+        rawLinesS2.push(`- ${grp.name}: (${correctCount}/${totalCount}) [${isTuntas ? "Tuntas" : "Perlu Penguatan"}]`);
+      });
+
+      const nilaiFormatted = `Bahasa Indonesia: ${t1Score} (${t1Correct}/${t1Shown}) | PBM: ${t2Score} (${t2Correct}/${t2Total})`;
+
+      const rawAnalysisFormatted = [
+        `[TAHAP 1 - KONSEP BAHASA INDONESIA]`,
+        ...rawLinesS1,
+        ``,
+        `[TAHAP 2 - PEMAHAMAN BACAAN DAN MENULIS]`,
+        ...rawLinesS2
+      ].join("\n");
+
+      return {
+        t1Shown,
+        t1Correct,
+        t1Score,
+        t2Total,
+        t2Correct,
+        t2Score,
+        totalCorrect,
+        totalWrong,
+        durationStr,
+        tabSwitchStr,
+        nilaiFormatted,
+        rawAnalysisFormatted,
+        subtopicCards
+      };
+    }
+
+    function updateClosingVisibilityByReflectionGate() {
+      const resultsContainer = document.getElementById("closing-results-container");
+      const gateAlert = document.getElementById("reflection-gate-alert");
+      const requiresReflectionFirst = (appState.tabSwitchCount || 0) > 3 && !appState.reflectionSubmitted;
+
+      if (requiresReflectionFirst) {
+        resultsContainer.classList.add("hidden");
+        gateAlert.classList.remove("hidden");
+      } else {
+        resultsContainer.classList.remove("hidden");
+        gateAlert.classList.add("hidden");
+      }
+    }
+
+    function renderClosingPage() {
+      stopQuestionTimers();
+      showOnlyView("view-closing");
+
+      const headerBadge = document.getElementById("header-subtest-badge");
+      if (headerBadge) headerBadge.textContent = "Hasil & Analisis Latihan";
+
+      const stats = computeAnalyticsSummary();
+
+      document.getElementById("closing-student-name").textContent = appState.studentName;
+      document.getElementById("closing-student-class").textContent = `Kelas ${appState.studentClass}`;
+
+      document.getElementById("score-stage1-value").textContent = stats.t1Score;
+      document.getElementById("score-stage1-detail").textContent = `(${stats.t1Correct}/${stats.t1Shown} soal)`;
+
+      document.getElementById("score-stage2-value").textContent = stats.t2Score;
+      document.getElementById("score-stage2-detail").textContent = `(${stats.t2Correct}/${stats.t2Total} soal)`;
+
+      document.getElementById("summary-total-correct").textContent = stats.totalCorrect;
+      document.getElementById("summary-total-wrong").textContent = stats.totalWrong;
+      document.getElementById("summary-total-duration").textContent = stats.durationStr;
+
+      document.getElementById("raw-analysis-text").textContent = stats.rawAnalysisFormatted;
+
+      const grid = document.getElementById("subtopic-mapping-grid");
+      grid.innerHTML = "";
+      stats.subtopicCards.forEach((card) => {
+        const el = document.createElement("div");
+        el.className = "p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col justify-between gap-2.5";
+        el.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${card.stage}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                card.isTuntas
+                  ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
+                  : "bg-amber-100 text-amber-800 border border-amber-200"
+              }">
+                ${card.isTuntas ? "Tuntas" : "Perlu Penguatan"}
+              </span>
+            </div>
+            <p class="text-sm font-bold text-slate-800 leading-snug">${card.name}</p>
+          </div>
+          <p class="text-xs font-semibold text-slate-500">
+            Ketepatan: <span class="font-mono font-bold text-slate-700">${card.correct}/${card.total}</span>
+          </p>
+        `;
+        grid.appendChild(el);
+      });
+
+      const klinikList = document.getElementById("klinik-recommendations-list");
+      klinikList.innerHTML = "";
+      const weakTopics = stats.subtopicCards.filter((c) => !c.isTuntas);
+
+      if (weakTopics.length === 0) {
+        klinikList.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-white/90 border border-amber-200/80 font-medium text-emerald-900">
+            Luar biasa! Seluruh subtopik pada Tahap 1 dan Tahap 2 telah mencapai status <strong>Tuntas</strong>. Kamu dapat memanfaatkan sesi Klinik PR BA untuk latihan soal HOTS pengayaan SNBT berikutnya.
+          </div>
+        `;
+      } else {
+        weakTopics.forEach((wt) => {
+          const item = document.createElement("div");
+          item.className = "p-3 rounded-xl bg-white/90 border border-amber-200/80 flex items-center justify-between gap-2";
+          item.innerHTML = `
+            <span class="font-semibold text-slate-800">• ${wt.name}</span>
+            <span class="text-xs font-mono font-bold text-rose-600 shrink-0">(${wt.correct}/${wt.total})</span>
+          `;
+          klinikList.appendChild(item);
+        });
+      }
+
+      const tabBadge = document.getElementById("closing-tab-switch-badge");
+      tabBadge.textContent = stats.tabSwitchStr;
+      if ((appState.tabSwitchCount || 0) > 0) {
+        tabBadge.className = "px-4 py-2 rounded-xl font-mono font-extrabold text-base sm:text-lg bg-amber-50 text-amber-800 border border-amber-300";
+      } else {
+        tabBadge.className = "px-4 py-2 rounded-xl font-mono font-extrabold text-base sm:text-lg bg-emerald-50 text-emerald-700 border border-emerald-200";
+      }
+
+      setupReflectionSection();
+      updateClosingVisibilityByReflectionGate();
+      typesetMath();
+
+      if (!appState.syncedToSheet) {
+        syncResultsToGoogleSheet(false, false);
+      } else if (appState.reflectionSubmitted && !appState.reflectionSyncedToSheet) {
+        syncResultsToGoogleSheet(false, true);
+      } else {
+        const banner = document.getElementById("sync-status-banner");
+        banner.className = "mb-6 px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border-emerald-200 text-emerald-800";
+        document.getElementById("sync-status-text").textContent = "Data nilai, analisis, dan refleksi telah tercatat otomatis di rekap Brain Academy Bogor Permata.";
+      }
+    }
+
+    function setupReflectionSection() {
+      const greetingEl = document.getElementById("reflection-greeting-title");
+      greetingEl.textContent = `Hai ${appState.studentName}, isilah refleksi ini sebelum kamu tutup websitenya`;
+
+      const q1El = document.getElementById("reflection-q1");
+      const q2El = document.getElementById("reflection-q2");
+      const btnSubmit = document.getElementById("btn-submit-reflection");
+      const savedBanner = document.getElementById("reflection-saved-banner");
+      const errMsg = document.getElementById("reflection-error-msg");
+
+      if (appState.reflectionQ1) q1El.value = appState.reflectionQ1;
+      if (appState.reflectionQ2) q2El.value = appState.reflectionQ2;
+
+      if (appState.reflectionSubmitted) {
+        q1El.disabled = true;
+        q2El.disabled = true;
+        btnSubmit.classList.add("hidden");
+        savedBanner.classList.remove("hidden");
+      }
+
+      document.getElementById("reflection-form").onsubmit = (e) => {
+        e.preventDefault();
+        const ans1 = q1El.value.trim();
+        const ans2 = q2El.value.trim();
+
+        if (!ans1 || !ans2) {
+          errMsg.classList.remove("hidden");
+          return;
+        }
+        errMsg.classList.add("hidden");
+
+        appState.reflectionQ1 = ans1;
+        appState.reflectionQ2 = ans2;
+        appState.reflectionSubmitted = true;
+        appState.reflectionSyncedToSheet = false;
+        persistDualState();
+
+        q1El.disabled = true;
+        q2El.disabled = true;
+        btnSubmit.classList.add("hidden");
+        savedBanner.textContent = "Terima kasih! Refleksimu sedang disimpan ke server akademik dan sekarang sudah tercatat. Kamu boleh menutup halaman website ini.";
+        savedBanner.classList.remove("hidden");
+
+        updateClosingVisibilityByReflectionGate();
+        typesetMath();
+        syncResultsToGoogleSheet(false, true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    }
+    function buildFormattedReflectionText() {
+      if (!appState.reflectionSubmitted) {
+        return "(Belum mengisi refleksi)";
+      }
+      return [
+        `1. Mengapa aku melakukan hal ini?`,
+        `Jawaban: ${appState.reflectionQ1}`,
+        ``,
+        `2. Apakah latihan berikutnya aku bisa melakukannya dengan fokus tanpa terganggu dengan hal lain?`,
+        `Jawaban: ${appState.reflectionQ2}`
+      ].join("\n");
+    }
+
+    async function syncResultsToGoogleSheet(isManualRetry, isReflectionUpdate = false) {
+      const banner = document.getElementById("sync-status-banner");
+      const statusText = document.getElementById("sync-status-text");
+      const retryBtn = document.getElementById("btn-retry-sync");
+
+      if (!GOOGLE_SCRIPT_WEB_APP_URL || GOOGLE_SCRIPT_WEB_APP_URL.includes("GANTI_DENGAN_ID")) {
+        banner.className = "mb-6 px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium flex flex-wrap items-center justify-between gap-2 bg-amber-50 border-amber-200 text-amber-900";
+        statusText.textContent = "Mode Lokal Aktif: URL Web App Google Apps Script belum ditautkan pada konfigurasi.";
+        return;
+      }
+
+      banner.className = "mb-6 px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium flex flex-wrap items-center justify-between gap-2 bg-blue-50 border-blue-200 text-blue-800";
+      statusText.textContent = isReflectionUpdate
+        ? "Mengirimkan jawaban refleksi diri ke Google Spreadsheet..."
+        : (isManualRetry ? "Mengirim ulang data ke Google Spreadsheet..." : "Menyinkronkan rekaman hasil latihan ke server akademik...");
+      retryBtn.classList.add("hidden");
+
+      const stats = computeAnalyticsSummary();
+      const payload = {
+        action: isReflectionUpdate ? "UPDATE_REFLECTION" : "SUBMIT_RESULT",
+        namaSiswa: appState.studentName,
+        kelas: appState.studentClass,
+        nilai: stats.nilaiFormatted,
+        jumlahBenar: stats.totalCorrect,
+        jumlahSalah: stats.totalWrong,
+        durasiPengerjaan: stats.durationStr,
+        keluarTab: stats.tabSwitchStr,
+        analisisLatihan: stats.rawAnalysisFormatted,
+        refleksi: buildFormattedReflectionText()
+      };
+
+      try {
+        await fetch(GOOGLE_SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        appState.syncedToSheet = true;
+        if (appState.reflectionSubmitted) {
+          appState.reflectionSyncedToSheet = true;
+        }
+        persistDualState();
+
+        banner.className = "mb-6 px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border-emerald-200 text-emerald-800";
+        statusText.textContent = appState.reflectionSubmitted
+          ? "Data nilai, analisis latihan, dan refleksi diri berhasil direkam ke Spreadsheet PBM3."
+          : "Data nilai, durasi, dan analisis latihan berhasil direkam otomatis ke Spreadsheet PBM3.";
+      } catch (err) {
+        banner.className = "mb-6 px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium flex flex-wrap items-center justify-between gap-2 bg-rose-50 border-rose-200 text-rose-800";
+        statusText.textContent = "Gagal terhubung ke server rekap nilai. Periksa koneksi internet lalu coba kirim ulang.";
+        retryBtn.classList.remove("hidden");
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 12. INISIALISASI APLIKASI & PENGECEKAN PERIODE LATIHAN
+     * =========================================================================
+     */
+    function checkExamDeadline() {
+      if (!EXAM_CONFIG.ENABLE_DEADLINE) {
+        return { allowed: true };
+      }
+      const now = Date.now();
+      const startMs = new Date(EXAM_CONFIG.START_TIME).getTime();
+      const endMs = new Date(EXAM_CONFIG.END_TIME).getTime();
+
+      if (!isNaN(startMs) && now < startMs) {
+        return { allowed: false, reason: "BEFORE_START" };
+      }
+      if (!isNaN(endMs) && now > endMs) {
+        return { allowed: false, reason: "AFTER_END" };
+      }
+      return { allowed: true };
+    }
+
+    async function initApp() {
+      setupTabVisibilityTracker();
+      setupIdentityForm();
+
+      await loadDualState();
+
+      // Kunci 1 kali pengerjaan: jika sudah selesai, langsung tampilkan halaman skor & analisis
+      if (appState.status === "COMPLETED") {
+        renderClosingPage();
+        return;
+      }
+
+      const deadlineStatus = checkExamDeadline();
+      if (!deadlineStatus.allowed) {
+        showOnlyView("view-deadline");
+        const titleEl = document.getElementById("deadline-status-title");
+        if (deadlineStatus.reason === "BEFORE_START") {
+          titleEl.textContent = "Periode Latihan Belum Dibuka";
+        } else {
+          titleEl.textContent = "Periode Latihan Telah Berakhir";
+        }
+        return;
+      }
+
+      // Direct Resume: jika ada sesi aktif, lewati halaman awal & langsung masuk soal terakhir
+      if (appState.status === "IN_PROGRESS" && appState.studentName) {
+        resumeActiveExamSession();
+      } else {
+        showOnlyView("view-welcome");
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
